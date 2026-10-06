@@ -1,0 +1,69 @@
+---
+// TODO: Echte Stimmen von Eigentümern eintragen (mit deren Einverständnis).
+// Solange die Liste leer ist, wird der Abschnitt nicht angezeigt –
+// bitte keine erfundenen Zitate veröffentlichen.
+//
+// Beispiel:
+// { zitat: 'Seit wir mit der SchleiAgentur arbeiten, …', name: 'Familie M.', ort: 'Kappeln' },
+const stimmen: { zitat: string; name: string; ort: string }[] = [];
+---
+
+{
+  stimmen.length > 0 && (
+    <section class="section" id="stimmen">
+      <div class="container">
+        <div class="section-head section-head--mitte">
+          <span class="eyebrow">Eigentümer erzählen</span>
+          <h2>Was andere Eigentümer sagen</h2>
+        </div>
+        <div class="stimmen">
+          {stimmen.map((s) => (
+            <figure class="stimme">
+              <blockquote>{s.zitat}</blockquote>
+              <figcaption>
+                <strong>{s.name}</strong>
+                <span>{s.ort}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .stimmen {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .stimme {
+    margin: 0;
+    background: var(--weiss);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--schatten);
+  }
+
+  .stimme blockquote {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--nacht);
+  }
+
+  .stimme figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.92rem;
+    color: var(--text-leise);
+  }
+
+  @media (min-width: 900px) {
+    .stimmen {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

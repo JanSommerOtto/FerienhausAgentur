@@ -1,0 +1,103 @@
+---
+import { site } from '../data/site';
+const jahr = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="footer__marke">
+        <span class="blau">Schlei</span><span class="gold">Agentur</span>
+      </p>
+      <p>{site.claim}</p>
+    </div>
+
+    <div>
+      <p class="footer__titel">Kontakt</p>
+      <p>
+        {site.strasse}<br />
+        {site.plz} {site.ort}<br />
+        <a href={site.telefonLink}>{site.telefon}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <div>
+      <p class="footer__titel">Urlaub an der Schlei?</p>
+      <p>
+        Unsere Ferienhäuser für Gäste finden Sie auf<br />
+        <a href={site.gaesteUrl}>schleiblick.de</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="container footer__unten">
+    <span>© {jahr} {site.name}</span>
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--nacht);
+    color: rgba(255, 255, 255, 0.75);
+    padding-block: 4rem 2rem;
+    font-size: 0.95rem;
+  }
+
+  .footer a {
+    color: var(--weiss);
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .footer__marke {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
+  .blau {
+    color: #6fb0e8;
+  }
+
+  .gold {
+    color: #d9a14a;
+  }
+
+  .footer__titel {
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--weiss);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer__unten {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .footer__unten nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 800px) {
+    .footer__grid {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/Schleiagentur_Logo_A.png';
+import { site } from '../data/site';
+
+const links = [
+  { href: '/#leistungen', label: 'Leistungen' },
+  { href: '/#ablauf', label: 'Ablauf' },
+  { href: '/#faq', label: 'Fragen' },
+  { href: '/#kontakt', label: 'Kontakt' },
+];
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="/" class="header__logo" aria-label={`${site.name} – Startseite`}>
+      <Image src={logo} alt={`${site.name} – ${site.claim}`} width={260} loading="eager" />
+    </a>
+
+    <nav aria-label="Hauptnavigation" class="header__nav">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="header__aktionen">
+      <a class="header__tel" href={site.telefonLink} aria-label={`Anrufen: ${site.telefon}`}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"
+          ></path>
+        </svg>
+        <span>{site.telefon}</span>
+      </a>
+      <a class="btn btn--gold header__cta" href="/#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--linie);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 76px;
+  }
+
+  .header__logo img {
+    width: 200px;
+    height: auto;
+  }
+
+  .header__nav {
+    display: none;
+    gap: 1.75rem;
+  }
+
+  .header__nav a {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--nacht);
+    text-decoration: none;
+  }
+
+  .header__nav a:hover {
+    color: var(--blau);
+  }
+
+  .header__aktionen {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header__tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--blau);
+    font-family: var(--font-head);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .header__tel span,
+  .header__cta {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .header__cta {
+      display: inline-flex;
+      padding: 0.7rem 1.2rem;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .header__logo img {
+      width: 240px;
+    }
+    .header__nav {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 1180px) {
+    .header__tel span {
+      display: inline;
+    }
+  }
+</style>

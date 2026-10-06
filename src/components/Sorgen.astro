@@ -1,0 +1,126 @@
+---
+const sorgen = [
+  {
+    titel: 'Zustand des Hauses',
+    frage: '„Wer passt auf mein Haus auf, wenn ich nicht da bin?“',
+    antworten: [
+      'Kontrolle nach jeder Abreise durch unser eigenes Team',
+      'Eigener Hausmeister – kleine Reparaturen sofort, ohne Umwege',
+      'Schäden werden dokumentiert und mit Ihnen abgestimmt',
+      'Regelmäßige Pflege von Haus, Garten und Technik',
+    ],
+  },
+  {
+    titel: 'Zeit & Aufwand',
+    frage: '„Ich habe keine Zeit für Gäste, Anfragen und Schlüssel.“',
+    antworten: [
+      'Wir übernehmen die komplette Gästekommunikation',
+      'Check-in, Schlüssel und Anreiseinfos laufen über uns',
+      'Reinigung und Wäsche organisieren wir selbst',
+      'Auch am Wochenende und in der Hochsaison erreichbar',
+    ],
+  },
+  {
+    titel: 'Vertrauen & Transparenz',
+    frage: '„Ich will wissen, was mit meinem Haus passiert.“',
+    antworten: [
+      'Eine feste Ansprechperson statt Callcenter',
+      'Nachvollziehbare Abrechnung',
+      'Eigennutzung bleibt planbar – Ihr Haus bleibt Ihr Haus',
+      'Persönliches Gespräch vor jeder Zusammenarbeit',
+    ],
+  },
+];
+---
+
+<section class="section section--weiss" id="sorgen">
+  <div class="container">
+    <div class="section-head section-head--mitte">
+      <span class="eyebrow">Kennen Sie das?</span>
+      <h2>Vermieten soll Ertrag bringen – nicht Sorgen.</h2>
+      <p class="lead">
+        Viele Eigentümer, die zu uns kommen, haben dieselben Fragen. Hier sind unsere Antworten.
+      </p>
+    </div>
+
+    <div class="sorgen">
+      {
+        sorgen.map((s) => (
+          <article class="sorge">
+            <h3>{s.titel}</h3>
+            <p class="sorge__frage">{s.frage}</p>
+            <ul>
+              {s.antworten.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sorgen {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .sorge {
+    background: var(--sand);
+    border: 1px solid var(--linie);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sorge h3 {
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blau);
+  }
+
+  .sorge__frage {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    line-height: 1.35;
+    color: var(--nacht);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--linie);
+  }
+
+  .sorge ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .sorge li {
+    position: relative;
+    padding-left: 1.9rem;
+  }
+
+  .sorge li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--gold-hell)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23b8791e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+      center / 70% no-repeat;
+  }
+
+  @media (min-width: 900px) {
+    .sorgen {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

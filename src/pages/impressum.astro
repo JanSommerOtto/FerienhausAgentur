@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Impressum | SchleiAgentur" description="Impressum der SchleiAgentur." noindex>
+  <section class="textseite">
+    <div class="container">
+      <h1>Impressum</h1>
+      <!-- TODO: Vollständige Angaben nach § 5 DDG eintragen und rechtlich prüfen lassen. -->
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        &lt;Firmenname / Rechtsform&gt;<br />
+        {site.strasse}<br />
+        {site.plz} {site.ort}
+      </p>
+
+      <h2>Vertreten durch</h2>
+      <p>&lt;Name der vertretungsberechtigten Person&gt;</p>
+
+      <h2>Kontakt</h2>
+      <p>
+        Telefon: {site.telefon}<br />
+        E-Mail: {site.email}
+      </p>
+
+      <h2>Registereintrag</h2>
+      <p>&lt;Registergericht, Registernummer – falls vorhanden&gt;</p>
+
+      <h2>Umsatzsteuer-ID</h2>
+      <p>&lt;USt-IdNr. gemäß § 27a UStG&gt;</p>
+
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>&lt;Name, Anschrift&gt;</p>
+    </div>
+  </section>
+</Base>

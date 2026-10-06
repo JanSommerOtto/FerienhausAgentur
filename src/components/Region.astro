@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import bildA from '../assets/IMG_6823.jpg';
+import bildB from '../assets/IMG_6824.jpg';
+---
+
+<section class="region">
+  <div class="container region__grid">
+    <div class="region__text">
+      <span class="eyebrow">Zuhause an der Schlei</span>
+      <h2>Wir sind hier. Jeden Tag.</h2>
+      <p>
+        Wir sind keine anonyme Plattform, sondern ein Team aus der Region. Wir kennen die Schlei,
+        die Orte, die Handwerker – und die Gäste, die hierherkommen.
+      </p>
+      <p>
+        Darum sind wir schnell da, wenn etwas ist. Und darum behandeln wir Ihr Haus so, als wäre
+        es unser eigenes.
+      </p>
+    </div>
+
+    <div class="region__bilder">
+      <Image
+        src={bildA}
+        alt="Blick durch Bäume auf die Schlei in der Morgendämmerung"
+        widths={[480, 800, 1100]}
+        quality={70}
+        sizes="(min-width: 980px) 30vw, 50vw"
+        class="region__bild region__bild--hoch"
+      />
+      <Image
+        src={bildB}
+        alt="Ruhige Schlei bei Dämmerung mit beleuchtetem Bootssteg"
+        widths={[480, 800, 1100]}
+        quality={70}
+        sizes="(min-width: 980px) 30vw, 50vw"
+        class="region__bild"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .region {
+    background: var(--nacht);
+    color: rgba(255, 255, 255, 0.86);
+    padding-block: clamp(4rem, 9vw, 7rem);
+  }
+
+  .region h2 {
+    color: var(--weiss);
+  }
+
+  .region .eyebrow {
+    color: var(--gold-hell);
+  }
+
+  .region__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .region__text p {
+    font-size: 1.1rem;
+    max-width: 52ch;
+  }
+
+  .region__bilder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .region__bilder :global(.region__bild) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .region__bilder :global(.region__bild--hoch) {
+    aspect-ratio: 3 / 4;
+  }
+
+  @media (min-width: 980px) {
+    .region__grid {
+      grid-template-columns: 5fr 6fr;
+      gap: 4rem;
+    }
+  }
+</style>

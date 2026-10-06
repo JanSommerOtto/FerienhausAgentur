@@ -1,82 +1,64 @@
-# FerienhausAgentur
+# SchleiAgentur – Website für Eigentümer
 
-Arbeitsbereich für die Vermarktung und Verwaltung von Ferienhäusern und Ferienwohnungen: Objektbeschreibungen, Marketing-Kampagnen, Gästekommunikation und Auswertungen an einem Ort.
+Landingpage der SchleiAgentur (www.schleiagentur.de) für **Eigentümer von Ferienhäusern an der Schlei**. Ziel: Eigentümer gewinnen, die ihr Haus von uns vermieten und betreuen lassen. Gäste buchen später über www.schleiblick.de.
 
-> **Hinweis:** Diese README ist ein Beispiel. Ersetze die Platzhalter in `<spitzen Klammern>` durch eure echten Angaben.
+Gebaut mit [Astro](https://astro.build) als statische Seite, das Kontaktformular läuft über PHP beim eigenen Webhoster.
 
-## Inhalt
+## Schnellstart
 
-- [Überblick](#überblick)
-- [Ordnerstruktur](#ordnerstruktur)
-- [Erste Schritte](#erste-schritte)
-- [Arbeitsabläufe](#arbeitsabläufe)
-- [Konventionen](#konventionen)
-- [Kontakt](#kontakt)
+Voraussetzung: [Node.js](https://nodejs.org) ab Version 22.
 
-## Überblick
+```bash
+npm install       # einmalig
+npm run dev       # Entwicklungsserver auf http://localhost:4321
+npm run build     # fertige Website nach dist/ bauen
+npm run preview   # gebaute Seite lokal ansehen
+```
 
-| Bereich            | Beschreibung                                                        |
-| ------------------ | ------------------------------------------------------------------- |
-| **Objekte**        | Stammdaten, Beschreibungstexte und Fotos aller Ferienunterkünfte    |
-| **Marketing**      | Anzeigen (Google, Meta), Social-Media-Posts, Newsletter             |
-| **Gäste**          | Vorlagen für Buchungsbestätigung, Anreiseinfos, Bewertungsanfragen  |
-| **Auswertungen**   | Belegung, Umsatz, Kampagnen-Performance                             |
+## Inhalte pflegen
+
+| Was                                    | Wo                                   |
+| -------------------------------------- | ------------------------------------ |
+| Telefon, E-Mail, Adresse, Ansprechperson | `src/data/site.ts`                 |
+| Texte der einzelnen Abschnitte         | `src/components/*.astro`             |
+| Häufige Fragen                         | `src/components/FAQ.astro`           |
+| Stimmen von Eigentümern                | `src/components/Stimmen.astro`       |
+| Impressum / Datenschutz                | `src/pages/impressum.astro`, `src/pages/datenschutz.astro` |
+| Formular-Empfänger                     | `public/anfrage.php` (oben)          |
+| Bilder                                 | `src/assets/` (werden beim Build automatisch verkleinert) |
+
+Offene Platzhalter stehen in `<spitzen Klammern>` oder sind mit `TODO` markiert.
+
+Der Abschnitt „Stimmen“ bleibt ausgeblendet, bis echte Zitate eingetragen sind.
+
+## Aufbau der Startseite
+
+1. Hero mit Kernbotschaft und Call-to-Action
+2. Vertrauensleiste (65+ Häuser, Büro, Reinigung, Hausmeister vor Ort)
+3. „Kennen Sie das?“ – Sorgen der Eigentümer und unsere Antworten
+4. Leistungen „Alles aus einer Hand“
+5. Ablauf in vier Schritten
+6. Region / Team vor Ort
+7. Stimmen von Eigentümern
+8. Häufige Fragen
+9. Kontaktformular
+
+## Veröffentlichen
+
+1. `npm run build`
+2. Den **Inhalt** des Ordners `dist/` per FTP/SFTP in das Web-Verzeichnis des Hosters laden.
+3. Prüfen, dass PHP aktiv ist und `mail()` funktioniert: Formular einmal testweise absenden.
 
 ## Ordnerstruktur
 
 ```
-FerienhausAgentur/
-├── objekte/
-│   └── <objektname>/
-│       ├── steckbrief.md        # Lage, Größe, Ausstattung, Preise
-│       ├── beschreibung.md      # Texte für Portale und Website
-│       └── fotos/
-├── marketing/
-│   ├── kampagnen/               # Anzeigentexte und Kampagnenpläne
-│   ├── social-media/            # Redaktionsplan und Posts
-│   └── newsletter/
-├── gaeste/
-│   └── vorlagen/                # E-Mail-Vorlagen für die Gästekommunikation
-├── auswertungen/                # Monats- und Saisonberichte
-└── README.md
+src/
+  components/   Abschnitte der Seite
+  layouts/      Grundgerüst (Head, Header, Footer)
+  pages/        Startseite, Impressum, Datenschutz, Danke
+  styles/       Farben, Schriften, Grundlayout
+  data/site.ts  Firmendaten an einer Stelle
+  assets/       Logo und Fotos
+public/
+  anfrage.php   Formularversand
 ```
-
-## Erste Schritte
-
-1. Repository klonen:
-   ```bash
-   git clone <repo-url>
-   cd FerienhausAgentur
-   ```
-2. Für ein neues Objekt den Ordner `objekte/_vorlage/` kopieren und umbenennen.
-3. `steckbrief.md` ausfüllen. Daraus werden später Beschreibungstexte und Anzeigen erstellt.
-
-## Arbeitsabläufe
-
-### Neues Objekt aufnehmen
-
-1. Steckbrief anlegen (siehe oben)
-2. Fotos in `fotos/` ablegen, sprechend benennen (z. B. `wohnzimmer-01.jpg`)
-3. Beschreibungstexte für Website und Buchungsportale erstellen
-4. Objekt in den Kampagnenplan aufnehmen
-
-### Saisonkampagne starten
-
-1. Zielzeitraum und Budget in `marketing/kampagnen/<saison>.md` festlegen
-2. Anzeigentexte erstellen und freigeben lassen
-3. Kampagnen pausiert anlegen und erst nach Freigabe aktivieren
-4. Nach 2 Wochen Performance prüfen und in `auswertungen/` dokumentieren
-
-## Konventionen
-
-- **Sprache:** Deutsch, Gäste werden gesiezt
-- **Dateinamen:** Kleinbuchstaben, Bindestriche statt Leerzeichen, keine Umlaute (`ferienhaus-am-wasser.md`)
-- **Preise:** immer inkl. MwSt. und mit Angabe, ob die Endreinigung enthalten ist
-- **Commits:** kurze, beschreibende Nachricht, z. B. `Objekt "Haus Möwe" angelegt`
-
-## Kontakt
-
-<Agenturname>
-<Straße Hausnummer>, <PLZ Ort>
-E-Mail: <kontakt@beispiel.de>
-Web: <https://www.beispiel.de>

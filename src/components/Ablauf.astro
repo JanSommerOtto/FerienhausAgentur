@@ -1,0 +1,103 @@
+---
+const schritte = [
+  {
+    titel: 'Kennenlernen',
+    text: 'Sie melden sich – wir rufen zurück. Unverbindlich, ohne Verkaufsdruck.',
+  },
+  {
+    titel: 'Besichtigung & Einschätzung',
+    text: 'Wir schauen uns Ihr Haus vor Ort an und geben Ihnen eine ehrliche Ertragseinschätzung.',
+  },
+  {
+    titel: 'Vorbereitung',
+    text: 'Fotos, Inserat, Schlüsselübergabe und Ausstattungscheck – wir kümmern uns um alles.',
+  },
+  {
+    titel: 'Vermietung läuft',
+    text: 'Gäste kommen, wir betreuen. Sie werden informiert und erhalten Ihre Abrechnung.',
+  },
+];
+---
+
+<section class="section section--weiss" id="ablauf">
+  <div class="container">
+    <div class="section-head section-head--mitte">
+      <span class="eyebrow">So einfach geht's</span>
+      <h2>In vier Schritten zur sorgenfreien Vermietung</h2>
+    </div>
+
+    <ol class="ablauf">
+      {
+        schritte.map((s, i) => (
+          <li class="schritt">
+            <span class="schritt__nr" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{s.titel}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="ablauf__cta">
+      <a href="#kontakt" class="btn btn--blau">Jetzt Schritt 1 machen</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ablauf {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 2rem;
+    counter-reset: none;
+  }
+
+  .schritt {
+    position: relative;
+  }
+
+  .schritt__nr {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--nacht);
+    color: var(--weiss);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 6px var(--weiss);
+  }
+
+  .schritt p {
+    color: var(--text-leise);
+    margin: 0;
+  }
+
+  .ablauf__cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: 900px) {
+    .ablauf {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .schritt:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      left: 3rem;
+      right: -2rem;
+      border-top: 2px dashed var(--linie);
+    }
+  }
+</style>

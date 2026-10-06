@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Datenschutz | SchleiAgentur" description="Datenschutzerklärung der SchleiAgentur." noindex>
+  <section class="textseite">
+    <div class="container">
+      <h1>Datenschutzerklärung</h1>
+      <!-- TODO: Entwurf – bitte durch einen Generator (z. B. eRecht24) oder Anwalt prüfen/ergänzen. -->
+
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        {site.name}<br />
+        {site.strasse}, {site.plz} {site.ort}<br />
+        E-Mail: {site.email}
+      </p>
+
+      <h2>2. Hosting</h2>
+      <p>
+        Diese Website wird bei &lt;Name des Webhosters&gt; gehostet. Beim Aufruf werden technisch
+        notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) in Server-Logfiles
+        verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
+      </p>
+
+      <h2>3. Kontaktformular</h2>
+      <p>
+        Wenn Sie uns über das Formular eine Anfrage senden, verarbeiten wir Ihre Angaben
+        ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+        DSGVO (vorvertragliche Maßnahmen) bzw. Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO.
+        Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind.
+      </p>
+
+      <h2>4. Keine Cookies, kein Tracking</h2>
+      <p>
+        Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.
+        Schriftarten werden lokal ausgeliefert, es werden keine Daten an Dritte übertragen.
+      </p>
+
+      <h2>5. Ihre Rechte</h2>
+      <p>
+        Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+        Datenübertragbarkeit und Widerspruch sowie das Recht, eine erteilte Einwilligung jederzeit
+        zu widerrufen. Zudem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren.
+      </p>
+    </div>
+  </section>
+</Base>

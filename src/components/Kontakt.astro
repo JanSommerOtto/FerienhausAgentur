@@ -1,0 +1,308 @@
+---
+import { Image } from 'astro:assets';
+import bild from '../assets/IMG_6818.jpg';
+import { site } from '../data/site';
+---
+
+<section class="section section--weiss" id="kontakt">
+  <div class="container kontakt">
+    <div class="kontakt__info">
+      <span class="eyebrow">Kostenlos & unverbindlich</span>
+      <h2>Lassen Sie uns über Ihr Haus sprechen.</h2>
+      <p class="lead">
+        Erzählen Sie uns kurz von Ihrem Ferienhaus. Wir melden uns persönlich bei Ihnen – in der
+        Regel innerhalb von 24 Stunden an Werktagen.
+      </p>
+
+      <div class="kontakt__person">
+        <!-- TODO: Foto der Ansprechperson ergänzen, sobald vorhanden -->
+        <div>
+          <strong>{site.ansprechperson}</strong>
+          <span>{site.rolle}</span>
+        </div>
+      </div>
+
+      <ul class="kontakt__wege">
+        <li>
+          <span>Telefon</span>
+          <a href={site.telefonLink}>{site.telefon}</a>
+        </li>
+        <li>
+          <span>E-Mail</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li>
+          <span>Büro</span>
+          {site.strasse}, {site.plz} {site.ort}
+        </li>
+      </ul>
+
+      <Image
+        src={bild}
+        alt="Bootssteg an der Schlei in der blauen Stunde"
+        widths={[480, 800]}
+        sizes="(min-width: 980px) 40vw, 100vw"
+        class="kontakt__bild"
+      />
+    </div>
+
+    <form class="formular" method="post" action="/anfrage.php">
+      <div class="feld feld--honig" aria-hidden="true">
+        <label for="website">Bitte leer lassen</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="feld">
+        <label for="name">Name *</label>
+        <input id="name" name="name" type="text" required autocomplete="name" />
+      </div>
+
+      <div class="feld-reihe">
+        <div class="feld">
+          <label for="email">E-Mail *</label>
+          <input id="email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="feld">
+          <label for="telefon">Telefon</label>
+          <input id="telefon" name="telefon" type="tel" autocomplete="tel" />
+        </div>
+      </div>
+
+      <div class="feld-reihe">
+        <div class="feld">
+          <label for="ort">Ort des Ferienhauses *</label>
+          <input id="ort" name="ort" type="text" required placeholder="z. B. Kappeln" />
+        </div>
+        <div class="feld">
+          <label for="objektart">Art des Objekts</label>
+          <select id="objektart" name="objektart">
+            <option value="">Bitte wählen</option>
+            <option>Ferienhaus</option>
+            <option>Ferienwohnung</option>
+            <option>Doppelhaushälfte</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="feld-reihe">
+        <div class="feld">
+          <label for="schlafzimmer">Schlafzimmer</label>
+          <select id="schlafzimmer" name="schlafzimmer">
+            <option value="">Bitte wählen</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5 oder mehr</option>
+          </select>
+        </div>
+        <fieldset class="feld">
+          <legend>Wird bereits vermietet?</legend>
+          <div class="radios">
+            <label><input type="radio" name="vermietet" value="Ja" /> Ja</label>
+            <label><input type="radio" name="vermietet" value="Nein" /> Nein</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="feld">
+        <label for="nachricht">Ihre Nachricht</label>
+        <textarea
+          id="nachricht"
+          name="nachricht"
+          rows="4"
+          placeholder="Was ist Ihnen wichtig? Wann sind Sie gut erreichbar?"></textarea>
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="datenschutz" value="ja" required />
+        <span>
+          Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert
+          werden. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>. *
+        </span>
+      </label>
+
+      <button type="submit" class="btn btn--gold formular__senden">Anfrage senden</button>
+      <p class="formular__hinweis">* Pflichtfelder</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .kontakt {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .kontakt__person {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .kontakt__person div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kontakt__person strong {
+    font-family: var(--font-head);
+    color: var(--nacht);
+  }
+
+  .kontakt__person span {
+    font-size: 0.92rem;
+    color: var(--text-leise);
+  }
+
+  .kontakt__wege {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .kontakt__wege span {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-leise);
+  }
+
+  .kontakt__wege a {
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  .kontakt__info :global(.kontakt__bild) {
+    display: none;
+    border-radius: var(--radius);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .formular {
+    background: var(--sand);
+    border: 1px solid var(--linie);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: grid;
+    gap: 1.1rem;
+    align-self: start;
+  }
+
+  .feld {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .feld-reihe {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  label,
+  legend {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--nacht);
+    padding: 0;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  select,
+  textarea {
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid #cfc5b3;
+    border-radius: 10px;
+    background: var(--weiss);
+    color: var(--text);
+    width: 100%;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--blau);
+    outline-offset: 0;
+    border-color: var(--blau);
+  }
+
+  .radios {
+    display: flex;
+    gap: 1.5rem;
+    padding-top: 0.6rem;
+  }
+
+  .radios label {
+    font-weight: 400;
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .checkbox {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--text-leise);
+  }
+
+  .checkbox input {
+    margin-top: 0.3rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .formular__senden {
+    justify-content: center;
+    width: 100%;
+    font-size: 1.05rem;
+  }
+
+  .formular__hinweis {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-leise);
+  }
+
+  .feld--honig {
+    position: absolute;
+    left: -9999px;
+  }
+
+  @media (min-width: 640px) {
+    .feld-reihe {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .kontakt {
+      grid-template-columns: 5fr 6fr;
+      gap: 4rem;
+    }
+    .kontakt__info :global(.kontakt__bild) {
+      display: block;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Vielen Dank | SchleiAgentur" description="Ihre Anfrage ist bei uns eingegangen." noindex>
+  <section class="textseite">
+    <div class="container">
+      <span class="eyebrow">Anfrage erhalten</span>
+      <h1>Vielen Dank!</h1>
+      <p class="lead">
+        Ihre Nachricht ist bei uns angekommen. Wir melden uns persönlich bei Ihnen – in der Regel
+        innerhalb von 24 Stunden an Werktagen.
+      </p>
+      <p>
+        Sie möchten lieber gleich sprechen? Rufen Sie uns an:
+        <a href={site.telefonLink}>{site.telefon}</a>
+      </p>
+      <p><a href="/" class="btn btn--blau">Zurück zur Startseite</a></p>
+    </div>
+  </section>
+</Base>

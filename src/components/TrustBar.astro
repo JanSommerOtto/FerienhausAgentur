@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+
+const punkte = [
+  { zahl: `${site.objekte}+`, text: 'Ferienhäuser in unserer Betreuung' },
+  { zahl: 'Vor Ort', text: 'Eigenes Büro direkt an der Schlei' },
+  { zahl: 'Eigenes Team', text: 'Reinigung & Wäsche aus einer Hand' },
+  { zahl: 'Hausmeister', text: 'Schnell da, wenn etwas ist' },
+];
+---
+
+<section class="trust" aria-label="Die SchleiAgentur in Zahlen">
+  <div class="container trust__grid">
+    {
+      punkte.map((p) => (
+        <div class="trust__punkt">
+          <strong>{p.zahl}</strong>
+          <span>{p.text}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .trust {
+    background: var(--nacht);
+    color: var(--weiss);
+    padding-block: 2.25rem;
+  }
+
+  .trust__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 1.5rem;
+  }
+
+  .trust__punkt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  .trust__punkt strong {
+    font-family: var(--font-head);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .trust__punkt span {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  @media (min-width: 900px) {
+    .trust__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

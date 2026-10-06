@@ -1,0 +1,90 @@
+---
+import { Picture } from 'astro:assets';
+import bild from '../assets/IMG_6825.jpg';
+---
+
+<section class="hero">
+  <Picture
+    src={bild}
+    alt="Sonnenaufgang über der Schlei mit Bootssteg und Rasen am Ufer"
+    width={2200}
+    widths={[640, 1024, 1600, 2200]}
+    quality={70}
+    sizes="100vw"
+    formats={['avif', 'webp']}
+    loading="eager"
+    fetchpriority="high"
+    class="hero__bild"
+  />
+  <div class="hero__verlauf" aria-hidden="true"></div>
+
+  <div class="container hero__inhalt">
+    <span class="eyebrow">Für Eigentümer an der Schlei</span>
+    <h1>Ihr Ferienhaus an der Schlei – in besten Händen.</h1>
+    <p class="hero__text">
+      Wir kümmern uns um Gäste, Reinigung und Haus. Mit eigenem Büro, eigenem Reinigungsteam und
+      eigenem Hausmeister direkt vor Ort. Sie behalten den Überblick und genießen den Ertrag.
+    </p>
+    <div class="hero__ctas">
+      <a href="#kontakt" class="btn btn--gold">Kostenlose Ertragseinschätzung</a>
+      <a href="#ablauf" class="btn btn--hell">So arbeiten wir</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(88vh, 820px);
+    display: flex;
+    align-items: flex-end;
+    color: var(--weiss);
+    overflow: hidden;
+  }
+
+  .hero :global(.hero__bild),
+  .hero :global(.hero__bild img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 60%;
+  }
+
+  .hero__verlauf {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(12, 30, 51, 0) 25%, rgba(12, 30, 51, 0.82) 100%),
+      linear-gradient(90deg, rgba(12, 30, 51, 0.55) 0%, rgba(12, 30, 51, 0) 65%);
+  }
+
+  .hero__inhalt {
+    position: relative;
+    padding-block: 6rem 4.5rem;
+  }
+
+  .hero h1 {
+    color: var(--weiss);
+    max-width: 16ch;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero .eyebrow {
+    color: var(--gold-hell);
+  }
+
+  .hero__text {
+    font-size: 1.2rem;
+    max-width: 56ch;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 2rem;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+</style>

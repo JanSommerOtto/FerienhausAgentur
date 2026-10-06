@@ -1,0 +1,121 @@
+---
+// TODO: Antworten fachlich prüfen und an eure tatsächlichen Konditionen anpassen.
+const fragen = [
+  {
+    frage: 'Was kostet mich das Erstgespräch?',
+    antwort:
+      'Nichts. Das Gespräch und die Ertragseinschätzung sind kostenlos und unverbindlich. Sie entscheiden danach in Ruhe.',
+  },
+  {
+    frage: 'Kann ich mein Ferienhaus weiterhin selbst nutzen?',
+    antwort:
+      'Ja. Ihre Eigennutzung planen wir gemeinsam im Voraus ein. Ihr Haus bleibt Ihr Haus.',
+  },
+  {
+    frage: 'Wie lange binde ich mich an die SchleiAgentur?',
+    antwort:
+      'Die Vertragsdetails besprechen wir offen im persönlichen Gespräch. Uns ist wichtig, dass Sie bleiben, weil Sie zufrieden sind – nicht wegen einer langen Laufzeit.',
+  },
+  {
+    frage: 'Was passiert, wenn Gäste etwas beschädigen?',
+    antwort:
+      'Unser Team kontrolliert das Haus nach jeder Abreise. Schäden werden dokumentiert, mit Ihnen abgestimmt und über unseren Hausmeister zügig behoben.',
+  },
+  {
+    frage: 'Wie erfahre ich, was mein Haus erwirtschaftet?',
+    antwort:
+      'Sie erhalten regelmäßig eine nachvollziehbare Abrechnung. Bei Fragen haben Sie eine feste Ansprechperson.',
+  },
+  {
+    frage: 'Mein Haus wird schon vermietet – lohnt sich ein Wechsel?',
+    antwort:
+      'Das schauen wir uns gern gemeinsam an. Wir vergleichen ehrlich, was Sie heute erzielen und was mit uns möglich ist. Den Wechsel organisieren wir für Sie.',
+  },
+  {
+    frage: 'Was muss ich vorbereiten?',
+    antwort:
+      'Fast nichts. Nach der Besichtigung sagen wir Ihnen, ob an der Ausstattung etwas fehlt. Fotos, Inserat und Übergabe übernehmen wir.',
+  },
+];
+---
+
+<section class="section" id="faq">
+  <div class="container faq">
+    <div class="section-head">
+      <span class="eyebrow">Häufige Fragen</span>
+      <h2>Was Eigentümer uns oft fragen</h2>
+      <p class="lead">Ihre Frage ist nicht dabei? Rufen Sie uns an oder schreiben Sie uns.</p>
+    </div>
+
+    <div class="faq__liste">
+      {
+        fragen.map((f) => (
+          <details>
+            <summary>{f.frage}</summary>
+            <p>{f.antwort}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .faq__liste {
+    border-top: 1px solid var(--linie);
+  }
+
+  details {
+    border-bottom: 1px solid var(--linie);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.3rem 2.5rem 1.3rem 0;
+    position: relative;
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--nacht);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--gold);
+    transition: transform 0.2s;
+  }
+
+  details[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  details p {
+    color: var(--text-leise);
+    padding-right: 2.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  @media (min-width: 980px) {
+    .faq {
+      grid-template-columns: 2fr 3fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+</style>
