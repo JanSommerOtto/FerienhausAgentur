@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import bild from '../assets/IMG_6818.jpg';
+import teamFoto from '../assets/team-sommer.jpg';
 import { site } from '../data/site';
 ---
 
@@ -15,7 +16,13 @@ import { site } from '../data/site';
       </p>
 
       <div class="kontakt__person">
-        <!-- TODO: Foto der Ansprechperson ergänzen, sobald vorhanden -->
+        <Image
+          src={teamFoto}
+          alt={`Jan Sommer und ${site.partnerin}`}
+          width={160}
+          height={160}
+          class="kontakt__foto"
+        />
         <div>
           <strong>{site.ansprechperson}</strong>
           <span>{site.rolle}</span>
@@ -34,6 +41,11 @@ import { site } from '../data/site';
         <li>
           <span>Büro</span>
           {site.strasse}, {site.plz} {site.ort}
+        </li>
+        <li>
+          <span>Bürozeiten</span>
+          {site.buerozeiten}
+          <small class="kontakt__notfall">{site.notfallHinweis}</small>
         </li>
       </ul>
 
@@ -142,6 +154,15 @@ import { site } from '../data/site';
     margin: 1.5rem 0;
   }
 
+  .kontakt__person :global(.kontakt__foto) {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--weiss), 0 0 0 5px var(--gold);
+  }
+
   .kontakt__person div {
     display: flex;
     flex-direction: column;
@@ -178,6 +199,13 @@ import { site } from '../data/site';
     font-weight: 500;
     font-size: 1.1rem;
     text-decoration: none;
+  }
+
+  .kontakt__notfall {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.88rem;
+    color: var(--text-leise);
   }
 
   .kontakt__info :global(.kontakt__bild) {

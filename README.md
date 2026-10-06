@@ -45,6 +45,10 @@ Der Abschnitt „Stimmen“ bleibt ausgeblendet, bis echte Zitate eingetragen si
 
 ## Veröffentlichen
 
+Server-Anforderungen und automatisches Deployment über GitHub: siehe [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+Manuell:
+
 1. `npm run build`
 2. Den **Inhalt** des Ordners `dist/` per FTP/SFTP in das Web-Verzeichnis des Hosters laden.
 3. Prüfen, dass PHP aktiv ist und `mail()` funktioniert: Formular einmal testweise absenden.

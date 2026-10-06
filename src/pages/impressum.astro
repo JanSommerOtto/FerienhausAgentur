@@ -7,32 +7,42 @@ import { site } from '../data/site';
   <section class="textseite">
     <div class="container">
       <h1>Impressum</h1>
-      <!-- TODO: Vollständige Angaben nach § 5 DDG eintragen und rechtlich prüfen lassen. -->
+      <!-- Grundlage: eRecht24-Impressum, angepasst auf die UG. Platzhalter in site.ts ergänzen. -->
 
-      <h2>Angaben gemäß § 5 DDG</h2>
       <p>
-        &lt;Firmenname / Rechtsform&gt;<br />
+        {site.firma}<br />
         {site.strasse}<br />
         {site.plz} {site.ort}
       </p>
 
       <h2>Vertreten durch</h2>
-      <p>&lt;Name der vertretungsberechtigten Person&gt;</p>
+      <p>Geschäftsführer: {site.geschaeftsfuehrer}</p>
+
+      <h2>Registereintrag</h2>
+      <p>
+        Eintragung im Handelsregister<br />
+        Registergericht: {site.registergericht}<br />
+        Registernummer: {site.registernummer}
+      </p>
 
       <h2>Kontakt</h2>
       <p>
         Telefon: {site.telefon}<br />
+        Telefax: {site.fax}<br />
         E-Mail: {site.email}
       </p>
 
-      <h2>Registereintrag</h2>
-      <p>&lt;Registergericht, Registernummer – falls vorhanden&gt;</p>
-
       <h2>Umsatzsteuer-ID</h2>
-      <p>&lt;USt-IdNr. gemäß § 27a UStG&gt;</p>
+      <p>
+        Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+        {site.ustId}
+      </p>
 
-      <h2>Verantwortlich für den Inhalt</h2>
-      <p>&lt;Name, Anschrift&gt;</p>
+      <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
+      <p>
+        Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+        Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
     </div>
   </section>
 </Base>

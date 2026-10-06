@@ -1,23 +1,26 @@
 ---
 import { site } from '../data/site';
 
-const punkte = [
+const punkte: { zahl: string; text: string; href?: string }[] = [
   { zahl: `${site.objekte}+`, text: 'Ferienhäuser in unserer Betreuung' },
-  { zahl: 'Vor Ort', text: 'Eigenes Büro direkt an der Schlei' },
+  { zahl: 'Vor Ort', text: 'Eigenes Büro mitten in den Schleidörfern' },
   { zahl: 'Eigenes Team', text: 'Reinigung & Wäsche aus einer Hand' },
-  { zahl: 'Hausmeister', text: 'Schnell da, wenn etwas ist' },
+  { zahl: '8,6 / 10', text: 'Gästebewertung auf Booking.com', href: '#bewertungen' },
 ];
 ---
 
 <section class="trust" aria-label="Die SchleiAgentur in Zahlen">
   <div class="container trust__grid">
     {
-      punkte.map((p) => (
-        <div class="trust__punkt">
-          <strong>{p.zahl}</strong>
-          <span>{p.text}</span>
-        </div>
-      ))
+      punkte.map((p) => {
+        const Tag = p.href ? 'a' : 'div';
+        return (
+          <Tag class="trust__punkt" href={p.href}>
+            <strong>{p.zahl}</strong>
+            <span>{p.text}</span>
+          </Tag>
+        );
+      })
     }
   </div>
 </section>
@@ -41,6 +44,15 @@ const punkte = [
     gap: 0.2rem;
     padding-left: 1rem;
     border-left: 2px solid var(--gold);
+  }
+
+  a.trust__punkt {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.trust__punkt:hover span {
+    text-decoration: underline;
   }
 
   .trust__punkt strong {

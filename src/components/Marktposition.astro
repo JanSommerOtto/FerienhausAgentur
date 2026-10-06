@@ -1,0 +1,259 @@
+---
+import { site } from '../data/site';
+
+// Quelle: Booking.com Analytics („Ihre Verkaufsperformance“), Aufenthaltsdatum April–Oktober 2026,
+// Vergleich mit 10 Mitbewerbern (Booking-Vergleichsgruppe).
+// Übernachtungen 2.514 vs. 994 (+152,84 %), Umsatz +113,85 %, Gesamtposition jeweils 1 von 11.
+// Absolute Umsätze werden bewusst nicht veröffentlicht.
+// Unterkunft: Appartementhaus Schleiblick. TODO: Werte jährlich aktualisieren.
+const kennzahlen = [
+  { wert: 'Platz 1', zusatz: 'von 11', text: 'bei Übernachtungen und Umsatz im Vergleich mit 10 Mitbewerbern' },
+  { wert: '2,5 ×', zusatz: 'so viele', text: 'Übernachtungen wie der Durchschnitt der Vergleichsgruppe' },
+  { wert: '2,1 ×', zusatz: 'so viel', text: 'Umsatz wie der Durchschnitt der Vergleichsgruppe' },
+];
+
+// Quelle: Buchungssystem, „Vorgänge 2025“ = 3.435 Buchungen (2026 bis Oktober: 2.948).
+// Das laufende Jahr wird bewusst nicht gezeigt, da es noch unvollständig ist.
+const umfang = [
+  { wert: `${site.objekte}+`, text: 'Ferienunterkünfte in eigener Betreuung' },
+  { wert: '3.435', text: 'Buchungen im Jahr 2025' },
+  { wert: '≈ 9', text: 'Anreisen pro Tag – im Jahresdurchschnitt' },
+];
+
+const presse = ['BusinessWeek', 'stern', 'AKTIV Wirtschaftszeitung', 'Matador', 'Schleibote'];
+---
+
+<section class="markt" id="marktposition">
+  <div class="container">
+    <div class="umfang">
+      <div class="umfang__text">
+        <span class="eyebrow">Unsere Dimension</span>
+        <h2>Groß genug für Profi-Abläufe. Klein genug für Persönliches.</h2>
+        <p>
+          Jede Buchung heißt für uns: Gäste begleiten, Check-in vorbereiten, reinigen, Wäsche
+          wechseln, kontrollieren. Diese Routine aus tausenden Aufenthalten im Jahr kommt Ihrem
+          Haus vom ersten Tag an zugute.
+        </p>
+      </div>
+      <ul class="umfang__zahlen">
+        {
+          umfang.map((u) => (
+            <li>
+              <strong>{u.wert}</strong>
+              <span>{u.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="section-head">
+      <span class="eyebrow">Unsere Marktposition</span>
+      <h2>Mehr Gäste. Mehr Umsatz.</h2>
+      <p class="lead">
+        Booking.com vergleicht unser Appartementhaus Schleiblick laufend mit vergleichbaren Anbietern. Das Ergebnis
+        für die Saison 2026:
+      </p>
+    </div>
+
+    <ul class="kacheln">
+      {
+        kennzahlen.map((k) => (
+          <li class="kachel">
+            <span class="kachel__wert">
+              {k.wert} <small>{k.zusatz}</small>
+            </span>
+            <span class="kachel__text">{k.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="markt__quelle">
+      Quelle: Booking.com Analytics, Appartementhaus Schleiblick, Aufenthalte April–Oktober 2026, Vergleich mit 10 Mitbewerbern.
+    </p>
+
+    <div class="verkauf">
+      <div>
+        <h3>Verkaufen haben wir gelernt</h3>
+        <p>
+          Mit 17 Jahren hat Jan zusammen mit seinem Vater Sport-Otto gegründet – einen der
+          erfolgreichsten eBay-Shops Deutschlands, mit Verkauf über eBay, Amazon und den eigenen
+          Onlineshop. Was dort über Jahre zählte, zählt heute auch bei Ferienhäusern: gute
+          Sichtbarkeit, die richtigen Preise und konsequent gute Bewertungen.
+        </p>
+        <p>Diese Erfahrung setzen wir für Ihr Haus ein.</p>
+      </div>
+      <div class="presse">
+        <span>Damals in der Presse</span>
+        <ul>
+          {presse.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .markt {
+    background: var(--nacht);
+    color: rgba(255, 255, 255, 0.85);
+    padding-block: clamp(4rem, 9vw, 6.5rem);
+  }
+
+  .markt h2,
+  .markt h3 {
+    color: var(--weiss);
+  }
+
+  .markt .eyebrow {
+    color: var(--gold-hell);
+  }
+
+  .markt .lead {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .umfang {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
+    margin-bottom: clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .umfang__text p {
+    max-width: 56ch;
+    margin: 0;
+  }
+
+  .umfang__zahlen {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .umfang__zahlen li {
+    display: flex;
+    flex-direction: column;
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  .umfang__zahlen strong {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--weiss);
+  }
+
+  .umfang__zahlen span {
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 900px) {
+    .umfang {
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+  }
+
+  .kacheln {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .kachel {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .kachel__wert {
+    font-family: var(--font-head);
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--weiss);
+  }
+
+  .kachel__wert small {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--gold-hell);
+  }
+
+  .kachel__text {
+    font-size: 0.98rem;
+  }
+
+  .markt__quelle {
+    margin: 1rem 0 0;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .verkauf {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: grid;
+    gap: 2rem;
+  }
+
+  .verkauf h3 {
+    font-size: 1.5rem;
+  }
+
+  .verkauf p {
+    max-width: 60ch;
+  }
+
+  .presse span {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-hell);
+    margin-bottom: 0.9rem;
+  }
+
+  .presse ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .presse li {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    font-family: var(--font-head);
+    font-size: 0.92rem;
+    color: var(--weiss);
+  }
+
+  @media (min-width: 900px) {
+    .kacheln {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .verkauf {
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+  }
+</style>

@@ -1,0 +1,184 @@
+---
+// Quelle: Booking.com, Gästebewertungen Appartementhaus Schleiblick
+// TODO: Werte und Stand regelmäßig aktualisieren
+const bewertung = {
+  gesamt: '8,6',
+  urteil: 'Fabelhaft',
+  anzahl: '1.017',
+  stand: 'Oktober 2026',
+};
+
+// Kategorien, die unsere Arbeit direkt widerspiegeln (Skala 0–10)
+const kategorien = [
+  { name: 'Sauberkeit', wert: 8.8 },
+  { name: 'Personal', wert: 8.7 },
+  { name: 'Komfort', wert: 8.7 },
+  { name: 'Ausstattung', wert: 8.6 },
+];
+
+const deutsch = (n: number) => n.toFixed(1).replace('.', ',');
+---
+
+<section class="bewertung" id="bewertungen">
+  <div class="container bewertung__inner">
+    <div class="bewertung__score">
+      <span class="bewertung__zahl">{bewertung.gesamt}</span>
+      <div>
+        <strong>{bewertung.urteil}</strong>
+        <span>{bewertung.anzahl} Gästebewertungen auf Booking.com</span>
+      </div>
+    </div>
+
+    <div class="bewertung__text">
+      <span class="eyebrow">Was Gäste über unsere Arbeit sagen</span>
+      <h2>Gepflegt, sauber, persönlich betreut</h2>
+      <p>
+        So bewerten Gäste unser eigenes Appartementhaus Schleiblick. Gereinigt und betreut wird es
+        von demselben Team, das sich auch um Ihr Haus kümmert. Dazu kommt proaktives
+        Bewertungsmanagement – damit gute Erfahrungen auch sichtbar werden.
+      </p>
+
+      <ul class="kategorien">
+        {
+          kategorien.map((k) => (
+            <li>
+              <span class="kategorien__name">{k.name}</span>
+              <span class="kategorien__wert">{deutsch(k.wert)}</span>
+              <span class="kategorien__balken" aria-hidden="true">
+                <span style={`width: ${k.wert * 10}%`} />
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="bewertung__quelle">
+        Quelle: Booking.com, Appartementhaus Schleiblick, Stand {bewertung.stand}. Skala 1–10.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bewertung {
+    background: var(--weiss);
+    padding-block: clamp(3.5rem, 7vw, 5rem);
+    border-top: 1px solid var(--linie);
+  }
+
+  .bewertung__inner {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .bewertung__score {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    justify-self: start;
+  }
+
+  .bewertung__zahl {
+    display: grid;
+    place-items: center;
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 20px 20px 20px 4px;
+    background: var(--blau);
+    color: var(--weiss);
+    font-family: var(--font-head);
+    font-size: 2.6rem;
+    font-weight: 600;
+  }
+
+  .bewertung__score div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bewertung__score strong {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--nacht);
+  }
+
+  .bewertung__score div span {
+    color: var(--text-leise);
+    font-size: 0.95rem;
+  }
+
+  .bewertung__text p {
+    color: var(--text-leise);
+    max-width: 56ch;
+  }
+
+  .kategorien {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    display: grid;
+    gap: 1rem 2.5rem;
+  }
+
+  .kategorien li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem;
+  }
+
+  .kategorien__name {
+    font-weight: 600;
+    color: var(--nacht);
+  }
+
+  .kategorien__wert {
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--nacht);
+  }
+
+  .kategorien__balken {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 99px;
+    background: #e7f0f9;
+    overflow: hidden;
+  }
+
+  .kategorien__balken span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--blau);
+  }
+
+  .bewertung__quelle {
+    font-size: 0.82rem;
+    margin: 0;
+  }
+
+  @media (min-width: 640px) {
+    .kategorien {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .bewertung__inner {
+      grid-template-columns: 4fr 7fr;
+      gap: 4rem;
+    }
+    .bewertung__score {
+      flex-direction: column;
+      text-align: center;
+      justify-self: center;
+    }
+    .bewertung__zahl {
+      width: 9rem;
+      height: 9rem;
+      font-size: 3.6rem;
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import { site } from '../data/site';
+
+// Vertriebskanäle laut Buchungssystem (Feondi). Bewusst als Text, ohne Markenlogos.
+const portale = ['Booking.com', 'Airbnb', 'Google Ferienunterkünfte', 'Holidu', 'Check24', '+ weitere Portale über unseren Channelmanager'];
+---
+
+<section class="vertrieb" id="vermarktung">
+  <div class="container vertrieb__inner">
+    <div class="vertrieb__text">
+      <span class="eyebrow">Vermarktung</span>
+      <h2>Hier finden Gäste Ihr Haus</h2>
+      <p>
+        Ihr Ferienhaus erscheint auf unserem eigenen Buchungsportal und gleichzeitig auf den
+        großen Reiseportalen – über einen zusätzlichen Channelmanager auch auf weiteren
+        Ferienhausportalen. Kalender und Preise gleichen wir über unser Buchungssystem
+        automatisch ab – Sie müssen sich um nichts kümmern.
+      </p>
+    </div>
+
+    <ul class="portale" aria-label="Vertriebskanäle">
+      <li class="portal portal--eigen">
+        <a href={site.gaesteUrl}>schleiblick.de</a>
+        <span>unser eigenes Portal</span>
+      </li>
+      {portale.map((p) => <li class="portal">{p}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .vertrieb {
+    background: var(--sand);
+    padding-block: clamp(3.5rem, 7vw, 5rem);
+    border-top: 1px solid var(--linie);
+  }
+
+  .vertrieb__inner {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .vertrieb__text p {
+    color: var(--text-leise);
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  .portale {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .portal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 4.25rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--linie);
+    border-radius: 12px;
+    background: var(--weiss);
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--nacht);
+  }
+
+  .portal--eigen {
+    grid-column: 1 / -1;
+    background: var(--nacht);
+    border-color: var(--nacht);
+  }
+
+  .portal--eigen a {
+    color: var(--weiss);
+    text-decoration: none;
+    font-size: 1.15rem;
+  }
+
+  .portal--eigen span {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--gold-hell);
+  }
+
+  @media (min-width: 980px) {
+    .vertrieb__inner {
+      grid-template-columns: 5fr 6fr;
+      gap: 4rem;
+    }
+    .portale {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -18,8 +18,10 @@ const jahr = new Date().getFullYear();
         {site.strasse}<br />
         {site.plz} {site.ort}<br />
         <a href={site.telefonLink}>{site.telefon}</a><br />
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        Bürozeiten: {site.buerozeiten}
       </p>
+      <p class="footer__klein">{site.notfallHinweis}</p>
     </div>
 
     <div>
@@ -33,7 +35,8 @@ const jahr = new Date().getFullYear();
 
   <div class="container footer__unten">
     <span>© {jahr} {site.name}</span>
-    <nav aria-label="Rechtliches">
+    <nav aria-label="Weitere Seiten">
+      <a href="/ueber-uns/">Über uns</a>
       <a href="/impressum/">Impressum</a>
       <a href="/datenschutz/">Datenschutz</a>
     </nav>
@@ -72,6 +75,10 @@ const jahr = new Date().getFullYear();
 
   .gold {
     color: #d9a14a;
+  }
+
+  .footer__klein {
+    font-size: 0.85rem;
   }
 
   .footer__titel {

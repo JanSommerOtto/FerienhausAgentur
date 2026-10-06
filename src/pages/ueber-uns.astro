@@ -1,0 +1,710 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import teamFoto from '../assets/team-sommer.jpg';
+import teamWikinger from '../assets/team-wikinger.jpg';
+
+// Stand Oktober 2026 (Angaben Jan Sommer). Namen nur mit Einverständnis der Mitarbeiterinnen veröffentlichen.
+const buero = [
+  {
+    name: 'Sara',
+    text: 'Gelernte Hotelkauffrau.',
+  },
+  {
+    name: 'Meliha',
+    text: 'Gelernte Industriekauffrau.',
+  },
+];
+
+const reinigung: { name: string; text: string }[] = [];
+
+const geschichte = [
+  {
+    zeit: 'Ende der 90er',
+    titel: 'Die ersten Ferienhäuser',
+    text: 'Jans Familie baut in Rabenkirchen-Faulück die ersten Ferien- und Gruppenhäuser auf – teils barrierearm umgebaut.',
+  },
+  {
+    zeit: 'Anfang der 2000er',
+    titel: 'Sport-Otto',
+    text: 'Mit 17 gründet Jan mit seinem Vater Sport-Otto – einen der erfolgreichsten eBay-Shops Deutschlands, mit Verkauf über eBay, Amazon und den eigenen Onlineshop.',
+  },
+  {
+    zeit: 'Seit 2008',
+    titel: 'Appartementhaus Schleiblick',
+    text: 'Jan übernimmt das Appartementhaus Schleiblick in Karschau und entwickelt es Stück für Stück zu einem modernen, nachhaltigen Urlaubsdomizil.',
+  },
+  {
+    zeit: 'Seit 2020',
+    titel: 'Appartementhaus Brunsholm',
+    text: 'Dazu kommt das Appartementhaus Brunsholm in Angeln.',
+  },
+  {
+    zeit: 'Heute',
+    titel: 'Die SchleiAgentur',
+    text: 'Unsere Erfahrung geben wir jetzt an Eigentümer weiter: Wir betreuen auch Ihr Ferienhaus – mit denselben Abläufen und demselben Team.',
+  },
+];
+
+const arbeitsweise = [
+  {
+    titel: 'Unser eigenes Team',
+    text: 'Wir arbeiten mit festangestellten Mitarbeitenden statt externer Reinigungsfirmen. Unsere Reinigungskräfte sind Allrounder: nah am Gast, mit offenen Augen und eigenen Ideen, was sich verbessern lässt. Eigene Haustechniker kümmern sich um Reparaturen, Renovierung und Haustechnik.',
+  },
+  {
+    titel: 'Das ganze Jahr da',
+    text: 'Unser Team ist ganzjährig beschäftigt, nicht nur in der Saison. Im Winter wird renoviert, repariert und modernisiert. Bei uns gilt: Nach der Saison ist vor der Saison.',
+  },
+  {
+    titel: 'Bewährte Abläufe',
+    text: 'Wir sind vor der Anreise mit den Gästen in Kontakt. Self-Check-in, Check-in-Videos und eine gute Gästemappe sorgen für einen entspannten Start. Und wenn doch etwas ist, sind wir schnell vor Ort.',
+  },
+  {
+    titel: 'Ein persönliches Auge auf jedes Haus',
+    text: 'Reklamationen schauen wir uns selbst an und schätzen sie ein. Unser Netzwerk aus Handwerkern aus der Region sorgt für schnelle Abhilfe.',
+  },
+  {
+    titel: 'Nachhaltig aus Überzeugung',
+    text: 'In unseren eigenen Häusern setzen wir auf Solarthermie, Pelletheizung und eine PV-Anlage mit Batteriespeicher. Für das Housekeeping fahren wir E-Autos, geladen an eigenen Wallboxen.',
+  },
+];
+
+const vorteile = [
+  {
+    titel: 'Sorgfältige Reinigung und Pflege',
+    text: 'durch unser eigenes, festangestelltes Team.',
+  },
+  {
+    titel: 'Schnelle Hilfe bei Schäden',
+    text: 'durch eigene Haustechniker und unser Handwerkernetzwerk.',
+  },
+  {
+    titel: 'Zwei feste Ansprechpartner',
+    text: 'aus der Region – kein Callcenter.',
+  },
+  {
+    titel: 'Vermarktung und Buchung',
+    text: 'über unser etabliertes Portal schleiblick.de und die großen Reiseportale.',
+  },
+];
+---
+
+<Base
+  title="Über uns – SchleiAgentur | Ferienhausbetreuung an der Schlei"
+  description={`Jan & ${site.partnerin} führen die SchleiAgentur als Familienbetrieb aus Angeln. Seit vielen Jahren vermieten und pflegen wir eigene Ferienobjekte an der Schlei – und betreuen Ihr Haus wie unser eigenes.`}
+>
+  <!-- 1. Hero -->
+  <section class="ue-hero">
+    <div class="container">
+      <span class="eyebrow">Über uns</span>
+      <h1>Ihr Ferienhaus in den besten Händen</h1>
+      <p class="ue-hero__text">
+        Wir betreuen Ihr Haus wie unser eigenes. Denn genau das tun wir seit vielen Jahren mit
+        unseren eigenen Ferienobjekten an der Schlei.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Wir sind Jan & … Sommer -->
+  <section class="section section--weiss">
+    <div class="container team">
+      <div class="team__foto">
+        <Image
+          src={teamFoto}
+          alt={`Jan Sommer und ${site.partnerin} an der Schlei`}
+          widths={[320, 480, 720]}
+          sizes="(min-width: 980px) 380px, 300px"
+          quality={80}
+        />
+      </div>
+
+      <div>
+        <span class="eyebrow">Wer wir sind</span>
+        <h2>Wir sind Jan & {site.partnerin}</h2>
+        <p>
+          Wir führen die SchleiAgentur gemeinsam – als Familienbetrieb aus Angeln. Den Tourismus
+          an der Schlei kennen wir seit vielen Jahren von innen: als Vermieter und als Gastgeber.
+        </p>
+        <p>
+          Jan kümmert sich um die Verwaltung und ist Ihr Ansprechpartner für alle Fragen rund um
+          Ihr Haus. Nadine sorgt mit dafür, dass der Aufenthalt der Gäste reibungslos läuft. Und
+          wenn Ihre Gäste uns kaum bemerken, ist das ein gutes Zeichen: Dann haben wir ein
+          mögliches Problem meist schon im Hintergrund gelöst, bevor es eins wurde.
+        </p>
+        <p>
+          Was wir Ihnen versprechen, machen wir jeden Tag selbst. Darum wissen wir, worauf es
+          ankommt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Unsere Geschichte -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Unsere Geschichte</span>
+        <h2>Gewachsen an der Schlei</h2>
+      </div>
+
+      <ol class="zeitleiste">
+        {
+          geschichte.map((g) => (
+            <li>
+              <span class="zeitleiste__zeit">{g.zeit}</span>
+              <h3>{g.titel}</h3>
+              <p>{g.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. So arbeiten wir -->
+  <section class="section section--weiss">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">So arbeiten wir</span>
+        <h2>Kein Werbespruch, sondern Alltag</h2>
+        <p class="lead">
+          Unsere Abläufe haben sich in unseren eigenen Häusern bewährt. Genau so betreuen wir auch
+          Ihres.
+        </p>
+      </div>
+
+      <div class="arbeitsweise">
+        {
+          arbeitsweise.map((a) => (
+            <article>
+              <h3>{a.titel}</h3>
+              <p>{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4b. Unser Team -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Unser Team</span>
+        <h2>Ein festes Team – seit Jahren dieselben Gesichter</h2>
+        <p class="lead">
+          Bei uns wechselt das Team nicht mit jeder Saison. Wer Ihr Haus betreut, kennt es – und
+          bleibt.
+        </p>
+      </div>
+
+      <figure class="team-bild">
+        <Image
+          src={teamWikinger}
+          alt="Illustration: Das Team vom Appartementhaus Schleiblick als Wikinger an der Schlei"
+          widths={[640, 1000, 1448]}
+          sizes="(min-width: 1200px) 1160px, 100vw"
+          quality={80}
+        />
+        <figcaption>Das „Wikinger-Team Schleiblick“ – mit einem Augenzwinkern.</figcaption>
+      </figure>
+
+      <div class="team-bereiche">
+        <article>
+          <h3>Im Büro</h3>
+          <ul class="personen">
+            {
+              buero.map((p) => (
+                <li>
+                  <strong>{p.name}</strong>
+                  <span>{p.text}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article>
+          <h3>In der Reinigung</h3>
+          <!-- TODO: Namen des Reinigungsteams ergänzen (mit Einverständnis), siehe Array "reinigung" -->
+          {
+            reinigung.length > 0 && (
+              <ul class="personen">
+                {reinigung.map((p) => (
+                  <li>
+                    <strong>{p.name}</strong>
+                    <span>{p.text}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          <p>
+            Unsere Reinigungskräfte sind unsere Allrounder: täglich vor Ort, nah am Gast und mit
+            offenen Augen für alles, was sich verbessern lässt. Sie sind das ganze Jahr bei uns
+            beschäftigt und helfen in der Nebensaison bei Renovierung und Außenanlagen.
+          </p>
+        </article>
+
+        <article>
+          <h3>Haustechnik</h3>
+          <p>
+            Unser Hausmeister ist seit Jahren fester Teil des Teams und kümmert sich um Reparaturen,
+            Renovierung und Haustechnik. Für alles Weitere haben wir ein eingespieltes Netzwerk aus
+            Handwerkern aus der Region.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4c. Gästebetreuung -->
+  <section class="section section--weiss" id="gaestebetreuung">
+    <div class="container gaeste">
+      <div>
+        <span class="eyebrow">Gästebetreuung</span>
+        <h2>Ihre Gäste sind bei uns in guten Händen</h2>
+      </div>
+
+      <figure class="gaeste__zitat">
+        <blockquote>
+          <p>
+            Viele Jahre war ich nebenberuflich mit Reisegruppen im Reisebus unterwegs – quer durch
+            Europa und weit darüber hinaus. Dabei habe ich schnell gelernt, was Gäste brauchen und
+            was sie bewegt: ihre Wünsche, ihre Sorgen und manchmal auch ihre Nöte. Jede Gruppe ist
+            anders, jeder Gast auch.
+          </p>
+          <p>
+            Diese Erfahrung steckt heute in der Betreuung Ihrer Gäste. Ich hole sie im richtigen
+            Moment mit dem richtigen Ton ab – herzlich und gastfreundlich, aber immer mit Respekt
+            vor Ihrem Eigentum.
+          </p>
+          <p>
+            Und wenn es doch einmal schwierig wird, finde ich eine Lösung: ruhig, freundlich und,
+            wo nötig, mit klaren Grenzen.
+          </p>
+        </blockquote>
+        <figcaption>
+          <Image src={teamFoto} alt="" width={96} height={96} class="gaeste__foto" />
+          <span><strong>Jan Sommer</strong> Gastgeber Ihrer Gäste</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. Ihr Vorteil als Eigentümer -->
+  <section class="vorteile">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ihr Vorteil</span>
+        <h2>Was Sie als Eigentümer davon haben</h2>
+      </div>
+
+      <ul class="vorteile__liste">
+        {
+          vorteile.map((v) => (
+            <li>
+              <strong>{v.titel}</strong> {v.text}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Zitat -->
+  <section class="section section--weiss">
+    <div class="container">
+      <!-- TODO: Zitat gemeinsam prüfen und anpassen -->
+      <figure class="zitat">
+        <blockquote>
+          „Wir wissen, wie viel Arbeit und Herz in einem Ferienhaus steckt. Deshalb gehen wir mit
+          Ihrem Haus so um wie mit unserem eigenen – gründlich, ehrlich und mit kurzen Wegen.“
+        </blockquote>
+        <figcaption>Jan & {site.partnerin}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 7. Call-to-Action -->
+  <section class="ue-cta">
+    <div class="container">
+      <h2>Lernen wir uns kennen.</h2>
+      <p>
+        Erzählen Sie uns von Ihrem Haus. Wir nehmen uns Zeit für ein persönliches Gespräch –
+        kostenlos und unverbindlich.
+      </p>
+      <div class="ue-cta__aktionen">
+        <a href="/#kontakt" class="btn btn--gold">Unverbindlich Kontakt aufnehmen</a>
+        <a href={site.telefonLink} class="btn btn--hell">{site.telefon}</a>
+      </div>
+      <p class="ue-cta__zeiten">
+        Bürozeiten: {site.buerozeiten}. {site.notfallHinweis}
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ue-hero {
+    background: var(--nacht);
+    color: var(--weiss);
+    padding-block: clamp(4.5rem, 10vw, 7.5rem);
+  }
+
+  .ue-hero h1 {
+    color: var(--weiss);
+    max-width: 18ch;
+  }
+
+  .ue-hero .eyebrow {
+    color: var(--gold-hell);
+  }
+
+  .ue-hero__text {
+    font-size: 1.2rem;
+    max-width: 52ch;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+  }
+
+  /* Team */
+  .team {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .team p {
+    max-width: 60ch;
+  }
+
+  .team__foto {
+    justify-self: center;
+    width: min(300px, 80vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 8px;
+    background: var(--weiss);
+    box-shadow:
+      0 0 0 3px var(--gold),
+      var(--schatten);
+  }
+
+  .team__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  /* Zeitleiste */
+  .zeitleiste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+    border-left: 2px solid var(--linie);
+    padding-left: 1.75rem;
+  }
+
+  .zeitleiste li {
+    position: relative;
+  }
+
+  .zeitleiste li::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.75rem - 7px);
+    top: 0.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px var(--sand);
+  }
+
+  .zeitleiste__zeit {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blau);
+  }
+
+  .zeitleiste h3 {
+    margin-top: 0.25rem;
+  }
+
+  .zeitleiste p {
+    color: var(--text-leise);
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  /* Arbeitsweise */
+  .arbeitsweise {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .arbeitsweise article {
+    background: var(--sand);
+    border: 1px solid var(--linie);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+
+  .arbeitsweise p {
+    color: var(--text-leise);
+    margin: 0;
+  }
+
+  /* Team */
+  .team-bild {
+    margin: 0 0 2.5rem;
+  }
+
+  .team-bild :global(img) {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+  }
+
+  .team-bild figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--text-leise);
+    text-align: center;
+  }
+
+  .team-bereiche {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .team-bereiche article {
+    background: var(--weiss);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--schatten);
+  }
+
+  .team-bereiche p {
+    color: var(--text-leise);
+    margin: 0;
+  }
+
+  .personen {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .personen li {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--gold);
+  }
+
+  .personen strong {
+    font-family: var(--font-head);
+    color: var(--nacht);
+  }
+
+  .personen span {
+    font-size: 0.95rem;
+    color: var(--text-leise);
+  }
+
+  @media (min-width: 900px) {
+    .team-bereiche {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Gästebetreuung */
+  .gaeste {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .gaeste__zitat {
+    margin: 0;
+    padding-left: clamp(1.25rem, 3vw, 2rem);
+    border-left: 3px solid var(--gold);
+  }
+
+  .gaeste__zitat blockquote {
+    margin: 0;
+  }
+
+  .gaeste__zitat p {
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: var(--text);
+    max-width: 62ch;
+  }
+
+  .gaeste__zitat figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .gaeste__zitat :global(.gaeste__foto) {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 70% 30%;
+  }
+
+  .gaeste__zitat figcaption span {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    color: var(--text-leise);
+  }
+
+  .gaeste__zitat figcaption strong {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    color: var(--nacht);
+  }
+
+  @media (min-width: 980px) {
+    .gaeste {
+      grid-template-columns: 2fr 3fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  /* Vorteile */
+  .vorteile {
+    background: var(--nacht);
+    color: rgba(255, 255, 255, 0.85);
+    padding-block: clamp(4rem, 9vw, 6rem);
+  }
+
+  .vorteile h2 {
+    color: var(--weiss);
+  }
+
+  .vorteile .eyebrow {
+    color: var(--gold-hell);
+  }
+
+  .vorteile__liste {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .vorteile__liste li {
+    padding-left: 1rem;
+    border-left: 2px solid var(--gold);
+    font-size: 1.1rem;
+  }
+
+  .vorteile__liste strong {
+    display: block;
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--weiss);
+  }
+
+  /* Zitat */
+  .zitat {
+    margin: 0 auto;
+    max-width: 760px;
+    text-align: center;
+  }
+
+  .zitat blockquote {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-head);
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+    line-height: 1.45;
+    color: var(--nacht);
+  }
+
+  .zitat figcaption {
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  /* CTA */
+  .ue-cta {
+    background: var(--blau-dunkel);
+    color: rgba(255, 255, 255, 0.88);
+    padding-block: clamp(4rem, 9vw, 6rem);
+    text-align: center;
+  }
+
+  .ue-cta h2 {
+    color: var(--weiss);
+  }
+
+  .ue-cta p {
+    max-width: 56ch;
+    margin-inline: auto;
+  }
+
+  .ue-cta__aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin: 2rem 0 1.5rem;
+  }
+
+  .ue-cta__zeiten {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  @media (min-width: 720px) {
+    .arbeitsweise {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .vorteile__liste {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem 3rem;
+    }
+  }
+
+  @media (min-width: 980px) {
+    .team {
+      grid-template-columns: 2fr 3fr;
+      gap: 4rem;
+    }
+    .team__foto {
+      width: 380px;
+    }
+    .arbeitsweise {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .zeitleiste {
+      grid-template-columns: repeat(5, 1fr);
+      border-left: 0;
+      border-top: 2px solid var(--linie);
+      padding-left: 0;
+      padding-top: 1.75rem;
+    }
+    .zeitleiste li::before {
+      left: 0;
+      top: calc(-1.75rem - 7px);
+    }
+  }
+</style>

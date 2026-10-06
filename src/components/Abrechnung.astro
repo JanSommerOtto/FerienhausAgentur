@@ -1,0 +1,119 @@
+---
+// Abläufe laut Jan Sommer (Oktober 2026), umgesetzt mit Fewo-Verwalter inkl. Eigentümer-Login.
+const punkte = [
+  {
+    titel: 'Eigentümer-Login',
+    text: 'Belegung und Buchungen Ihres Hauses jederzeit online einsehen – auch von unterwegs.',
+    icon: 'M4 5h16v11H4zM2 19h20M9 9l2 2 4-4',
+  },
+  {
+    titel: 'Nachricht bei jeder Buchung',
+    text: 'Sie werden automatisch informiert, sobald eine Buchung eingeht oder storniert wird.',
+    icon: 'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4',
+  },
+  {
+    titel: 'Monatliche Abrechnung',
+    text: 'Jede Buchung einzeln aufgeführt: Mietpreis, Provision, Auszahlung. Das Geld kommt per Überweisung.',
+    icon: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+  },
+  {
+    titel: 'Abgerechnet nach Abreise',
+    text: 'Abgerechnet wird, was tatsächlich stattgefunden hat. Stornierungen sind dann schon berücksichtigt – keine Rückforderungen.',
+    icon: 'M5 12.5l4.5 4.5L19 7.5',
+  },
+  {
+    titel: 'Auslagen mit Beleg',
+    text: 'Kleine Ausgaben für Ihr Haus geben wir 1:1 mit Beleg weiter – ohne Aufschlag.',
+    icon: 'M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21zM10 8h4M10 12h4',
+  },
+  {
+    titel: 'Direkt ans Steuerbüro',
+    text: 'Die Abrechnung kommt per E-Mail – auf Wunsch gleich in Kopie an Ihr Steuerbüro.',
+    icon: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  },
+];
+---
+
+<section class="section" id="abrechnung">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Transparenz</span>
+      <h2>So behalten Sie den Überblick</h2>
+      <p class="lead">
+        Sie sollen jederzeit wissen, was in Ihrem Haus passiert und was es erwirtschaftet – ohne
+        nachfragen zu müssen.
+      </p>
+    </div>
+
+    <div class="abrechnung">
+      {
+        punkte.map((p) => (
+          <article class="abrechnung__punkt">
+            <span class="abrechnung__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path
+                  d={p.icon}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <div>
+              <h3>{p.titel}</h3>
+              <p>{p.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .abrechnung {
+    display: grid;
+    gap: 1.75rem 2.5rem;
+  }
+
+  .abrechnung__punkt {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .abrechnung__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gold-hell);
+    color: var(--gold);
+  }
+
+  .abrechnung__punkt h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .abrechnung__punkt p {
+    color: var(--text-leise);
+    margin: 0;
+  }
+
+  @media (min-width: 720px) {
+    .abrechnung {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .abrechnung {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
