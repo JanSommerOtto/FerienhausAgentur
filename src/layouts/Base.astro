@@ -19,9 +19,11 @@ interface Props {
 }
 
 const { title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Fallback auf site.url, falls Astro.site (z. B. im Dev-Server) nicht gesetzt ist
+const basis = Astro.site ?? site.url;
+const canonical = new URL(Astro.url.pathname, basis);
 const og = await getImage({ src: ogBild, width: 1200, format: 'jpg' });
-const ogUrl = new URL(og.src, Astro.site);
+const ogUrl = new URL(og.src, basis);
 
 const jsonLd = {
   '@context': 'https://schema.org',
