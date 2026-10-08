@@ -1,11 +1,11 @@
-workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "web"'
-    - when: never
-
 stages:
   - build
   - deploy
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
 
 build:
   stage: build
@@ -18,51 +18,29 @@ build:
       - dist/
     expire_in: 1 hour
   rules:
-    - when: manual
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
       allow_failure: false
+    - when: never
 
 deploy:
   stage: deploy
   image: alpine:latest
-  needs:
-    - job: build
-      artifacts: true
+  dependencies:
+    - build
   before_script:
-    - apk add --no-cache curl bash
+    - apk add --no-cache lftp
   script:
     - |
-      set -euo pipefail
-
-      while IFS= read -r -d '' file; do
-        relative="${file#dist/}"
-        directory="${relative%/*}"
-        filename="${relative##*/}"
-
-        if [ "$directory" = "$relative" ]; then
-          remote_dir="/web"
-        else
-          remote_dir="/web/$directory"
-        fi
-
-        tmp=".gitlab-upload-${CI_PIPELINE_ID}-${CI_JOB_ID}-${filename}"
-
-        echo "Uploading: $relative"
-
-        curl \
-          --fail \
-          --show-error \
-          --silent \
-          --insecure \
-          --ssl-reqd \
-          --ftp-create-dirs \
-          --ftp-method multicwd \
-          --user "$FTP_USER:$FTP_PASSWORD" \
-          --upload-file "$file" \
-          --url "ftp://$FTP_HOST$remote_dir/$tmp" \
-          --quote "-*DELE $filename" \
-          --quote "-RNFR $tmp" \
-          --quote "-RNTO $filename"
-
-      done < <(find dist -type f -print0)
+      lftp -c "
+        set ftp:ssl-force true;
+        set ftp:ssl-protect-data true;
+        set ssl:verify-certificate no;
+        set net:max-retries 3;
+        open -u $FTP_USER,$FTP_PASSWORD $FTP_HOST;
+        mirror --reverse --delete --exclude-glob stats/** --verbose dist/ /web/;
+      " || true
   rules:
-    - when: on_success
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success
+    - when: never
