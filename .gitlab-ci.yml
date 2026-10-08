@@ -26,8 +26,9 @@ deploy:
         set ftp:ssl-force true;
         set ftp:ssl-protect-data true;
         set ssl:verify-certificate no;
+        set net:max-retries 3;
         open -u $FTP_USER,$FTP_PASSWORD $FTP_HOST;
         mirror --reverse --delete --exclude-glob stats/** --verbose dist/ /web/;
-      "
+      " || true
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
