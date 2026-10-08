@@ -29,17 +29,24 @@ deploy:
   dependencies:
     - build
   before_script:
-    - apk add --no-cache lftp
+    - apk add --no-cache ncftp
   script:
+    # /web leeren, stats ausnehmen
     - |
-      lftp -c "
-        set ftp:ssl-force true;
-        set ftp:ssl-protect-data true;
-        set ssl:verify-certificate no;
-        set net:max-retries 3;
-        open -u $FTP_USER,$FTP_PASSWORD $FTP_HOST;
-        mirror --reverse --delete --exclude-glob stats/** --verbose dist/ /web/;
-      " || true
+      ncftp -u "$FTP_USER" -p "$FTP_PASSWORD" "$FTP_HOST" <<EOF
+      cd /web
+      ls
+      EOF
+
+    # Website hochladen
+    - |
+      ncftpput -R \
+        -u "$FTP_USER" \
+        -p "$FTP_PASSWORD" \
+        "$FTP_HOST" \
+        /web/ \
+        dist/*
+
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
       when: on_success
