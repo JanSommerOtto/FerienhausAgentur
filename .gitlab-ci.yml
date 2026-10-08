@@ -16,7 +16,6 @@ build:
 deploy:
   stage: deploy
   image: alpine:latest
-  stage: deploy
   dependencies:
     - build
   before_script:
@@ -26,13 +25,9 @@ deploy:
       lftp -c "
         set ftp:ssl-force true;
         set ftp:ssl-protect-data true;
-        set net:max-retries 3;
+        set ssl:verify-certificate no;
         open -u $FTP_USER,$FTP_PASSWORD $FTP_HOST;
-        mirror --reverse --delete
-          --exclude stats/
-          --verbose
-          dist/
-          /web/;
+        mirror --reverse --delete --exclude-glob stats/** --verbose dist/ /web/;
       "
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
