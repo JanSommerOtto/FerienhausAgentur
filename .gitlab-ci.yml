@@ -30,10 +30,15 @@ deploy:
         set ftp:ssl-protect-data true;
         set ssl:verify-certificate no;
         set net:max-retries 3;
+        set cmd:parallel 1;
+        set cmd:queue-parallel 1;
         set xfer:use-temp-file true;
-        set xfer:temp-file-name .lftp-temp-*
+        set xfer:temp-file-name .lftp-temp-*;
         open -u $FTP_USER,$FTP_PASSWORD $FTP_HOST;
-        mirror --reverse --delete --verbose --no-empty-dirs --exclude-glob stats/** dist/ /web/;
+        mirror --reverse --delete --verbose --no-empty-dirs \
+          --exclude-glob stats/ \
+          --exclude-glob stats/** \
+          dist/ /web/;
       "
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
