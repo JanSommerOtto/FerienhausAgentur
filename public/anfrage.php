@@ -19,6 +19,13 @@ const BETREFF    = 'Neue Eigentümer-Anfrage über schleiagentur.de';
  *       'mcaptcha_instanz' => 'https://captcha.2sm.de',
  *       'mcaptcha_sitekey' => 'SITEKEY-AUS-DEM-DASHBOARD',
  *       'mcaptcha_secret'  => 'ACCOUNT-SECRET-AUS-DEM-DASHBOARD',
+ *
+ *       // Optional, aber empfohlen: Versand per SMTP (sonst PHP mail())
+ *       'smtp_host'     => 'mail.example.de',
+ *       'smtp_port'     => 587,
+ *       'smtp_secure'   => 'tls',
+ *       'smtp_user'     => 'website@schleiagentur.de',
+ *       'smtp_passwort' => 'PASSWORT',
  *   ];
  */
 $konfig = [];
@@ -63,6 +70,60 @@ function captchaGueltig(array $konfig, string $token): bool
     }
     $daten = json_decode($antwort, true);
     return is_array($daten) && ($daten['valid'] ?? false) === true;
+}
+
+/**
+ * Versand per SMTP mit PHPMailer (empfohlen). Zugangsdaten aus anfrage-config.php:
+ *   'smtp_host'     => 'mail.example.de',
+ *   'smtp_port'     => 587,            // 587 = STARTTLS, 465 = SSL
+ *   'smtp_secure'   => 'tls',          // 'tls' (STARTTLS) oder 'ssl'
+ *   'smtp_user'     => 'website@schleiagentur.de',
+ *   'smtp_passwort' => '…',
+ */
+function sendeSmtp(array $konfig, string $antwortAn, string $antwortName, string $text): bool
+{
+    require_once __DIR__ . '/lib/phpmailer/Exception.php';
+    require_once __DIR__ . '/lib/phpmailer/PHPMailer.php';
+    require_once __DIR__ . '/lib/phpmailer/SMTP.php';
+
+    $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+    try {
+        $mail->isSMTP();
+        $mail->Host       = $konfig['smtp_host'];
+        $mail->Port       = (int) ($konfig['smtp_port'] ?? 587);
+        $mail->SMTPSecure = ($konfig['smtp_secure'] ?? 'tls') === 'ssl'
+            ? PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS
+            : PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->SMTPAuth   = true;
+        $mail->Username   = $konfig['smtp_user'] ?? ABSENDER;
+        $mail->Password   = $konfig['smtp_passwort'] ?? '';
+        $mail->Timeout    = 15;
+        $mail->CharSet    = 'UTF-8';
+
+        $mail->setFrom($konfig['smtp_absender'] ?? ABSENDER, 'SchleiAgentur Website');
+        $mail->addAddress($konfig['empfaenger'] ?? EMPFAENGER);
+        $mail->addReplyTo($antwortAn, $antwortName);
+        $mail->Subject = BETREFF;
+        $mail->Body    = $text;
+
+        return $mail->send();
+    } catch (Throwable $e) {
+        error_log('anfrage.php SMTP-Fehler: ' . $mail->ErrorInfo);
+        return false;
+    }
+}
+
+/** Fallback: Versand über PHP mail(), falls kein SMTP konfiguriert ist. */
+function sendeMail(string $antwortAn, string $text): bool
+{
+    $headers = [
+        'From: SchleiAgentur Website <' . ABSENDER . '>',
+        'Reply-To: ' . $antwortAn,
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+    ];
+    $betreff = '=?UTF-8?B?' . base64_encode(BETREFF) . '?=';
+    return mail(EMPFAENGER, $betreff, $text, implode("\r\n", $headers));
 }
 
 function feld(string $name, int $max = 200): string
@@ -131,15 +192,9 @@ $text = "Neue Anfrage von der Eigentümer-Landingpage\n"
       . "Datenschutz-Einwilligung: ja\n"
       . "Gesendet am: " . date('d.m.Y H:i') . "\n";
 
-$headers = [
-    'From: SchleiAgentur Website <' . ABSENDER . '>',
-    'Reply-To: ' . $email,
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-];
-
-$betreff = '=?UTF-8?B?' . base64_encode(BETREFF) . '?=';
-$ok = mail(EMPFAENGER, $betreff, $text, implode("\r\n", $headers));
+$ok = !empty($konfig['smtp_host'])
+    ? sendeSmtp($konfig, $email, $name, $text)
+    : sendeMail($email, $text);
 
 if (!$ok) {
     http_response_code(500);

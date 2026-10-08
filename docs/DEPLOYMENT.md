@@ -40,10 +40,25 @@ Anleitung für den Administrator: Was der Webserver können muss und wie die Web
 
 `anfrage.php` sendet an `info@schleiagentur.de` mit Absender `website@schleiagentur.de`. Beide stehen als Konstanten oben in [public/anfrage.php](../public/anfrage.php).
 
-- Postfach **`info@schleiagentur.de`** muss existieren (oder die Empfängeradresse in der PHP-Datei anpassen).
-- Der Absender **`website@schleiagentur.de`** muss vom Server aus versendet werden dürfen.
+- Postfach **`info@schleiagentur.de`** muss existieren (oder Weiterleitung, z. B. auf `info@schleiblick.de`).
 - Für die Domain **SPF**, besser auch **DKIM** und **DMARC** einrichten, sonst landen Anfragen im Spam.
-- Falls der Hoster `mail()` sperrt: Bitte Bescheid geben. Dann wird auf SMTP-Versand (z. B. PHPMailer) umgestellt.
+
+**Versand per SMTP (empfohlen):** `anfrage.php` bringt PHPMailer 7.1.1 mit (`public/lib/phpmailer/`, keine Installation nötig). Sobald in `anfrage-config.php` ein `smtp_host` steht, wird per SMTP mit Anmeldung verschickt:
+
+```php
+'smtp_host'     => 'mail.example.de',          // SMTP-Server des Postfachs
+'smtp_port'     => 587,                        // 587 = STARTTLS, 465 = SSL
+'smtp_secure'   => 'tls',                      // 'tls' oder 'ssl'
+'smtp_user'     => 'website@schleiagentur.de', // Postfach, das verschickt
+'smtp_passwort' => 'PASSWORT',
+// optional: 'smtp_absender' => '…', 'empfaenger' => '…'
+```
+
+- Dafür ein Postfach **`website@schleiagentur.de`** anlegen (oder ein vorhandenes nutzen und als `smtp_user`/`smtp_absender` eintragen).
+- PHP muss ausgehende Verbindungen auf Port 587 bzw. 465 aufbauen dürfen.
+- Fehler beim SMTP-Versand landen im PHP-Error-Log (`anfrage.php SMTP-Fehler: …`); der Besucher sieht eine Hinweisseite mit Telefonnummer.
+
+Ohne `smtp_host` fällt `anfrage.php` auf PHP-`mail()` zurück. Dann muss der Server Mails als `website@schleiagentur.de` versenden dürfen.
 
 ### Spamschutz (mCaptcha)
 
@@ -283,7 +298,7 @@ Falls Cloudflare vorgeschaltet wird: SSL-Modus **„Full (strict)“** verwenden
 - Vom Administrator zu klären und zurückzumelden:
   - Ist FTPS oder SFTP möglich? (siehe Empfehlung in Abschnitt 3)
   - `anfrage-config.php` mit mCaptcha-Secret außerhalb von `/web` angelegt?
-  - Funktioniert PHP-`mail()` und darf `website@schleiagentur.de` versenden?
+  - SMTP-Zugang für `website@schleiagentur.de` in `anfrage-config.php` eingetragen?
   - Wird Cloudflare genutzt? (sonst Abschnitt in der Datenschutzerklärung entfernen)
 
 ### Vor dem ersten Klick auf „build“

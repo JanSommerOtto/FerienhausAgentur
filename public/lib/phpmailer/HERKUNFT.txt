@@ -1,0 +1,2 @@
+PHPMailer 7.1.1 (https://github.com/PHPMailer/PHPMailer), LGPL-2.1 – siehe LICENSE.
+Nur PHPMailer.php, SMTP.php und Exception.php werden benötigt.
