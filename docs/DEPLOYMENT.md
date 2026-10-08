@@ -43,6 +43,27 @@ Anleitung für den Administrator: Was der Webserver können muss und wie die Web
 - Für die Domain **SPF**, besser auch **DKIM** und **DMARC** einrichten, sonst landen Anfragen im Spam.
 - Falls der Hoster `mail()` sperrt: Bitte Bescheid geben. Dann wird auf SMTP-Versand (z. B. PHPMailer) umgestellt.
 
+### Spamschutz (mCaptcha)
+
+Das Formular ist mit mCaptcha geschützt (eigene Instanz `https://captcha.2sm.de`). Ohne gültiges Captcha verschickt `anfrage.php` keine E-Mail.
+
+1. Im mCaptcha-Dashboard einen **Sitekey** für `www.schleiagentur.de` anlegen und das **Account-Secret** (Einstellungen) heraussuchen.
+2. Den Sitekey in [src/data/site.ts](../src/data/site.ts) bei `mcaptcha.sitekey` eintragen (er ist öffentlich und darf ins Repository).
+3. Auf dem Server **eine Ebene über dem Webroot** die Datei `anfrage-config.php` anlegen. Sie gehört **nicht** ins Repository und wird beim Deployment nicht überschrieben:
+
+   ```php
+   <?php
+   return [
+       'mcaptcha_instanz' => 'https://captcha.2sm.de',
+       'mcaptcha_sitekey' => 'SITEKEY',
+       'mcaptcha_secret'  => 'ACCOUNT-SECRET',
+   ];
+   ```
+
+4. PHP muss ausgehende HTTPS-Verbindungen per `file_get_contents` aufbauen dürfen (`allow_url_fopen = On`).
+
+Fehlt die Datei oder ist der mCaptcha-Server nicht erreichbar, lehnt das Formular Anfragen ab und verweist auf die Telefonnummer.
+
 ### Nicht nötig
 
 Node.js auf dem Server, Datenbank, Cronjobs, Cookie-Banner (die Seite setzt keine Cookies und lädt keine externen Ressourcen).

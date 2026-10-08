@@ -135,11 +135,30 @@ import { site } from '../data/site';
         </span>
       </label>
 
+      <!-- Spamschutz: mCaptcha (datenschutzfreundlich, ohne Cookies, Server bei 2sm.de) -->
+      <div class="captcha">
+        <label
+          data-mcaptcha_url={`${site.mcaptcha.instanz}/widget/?sitekey=${site.mcaptcha.sitekey}`}
+          for="mcaptcha__token"
+          id="mcaptcha__token-label"
+          class="visually-hidden"
+        >
+          Spamschutz-Token
+          <input type="text" name="mcaptcha__token" id="mcaptcha__token" />
+        </label>
+        <div id="mcaptcha__widget-container"></div>
+      </div>
+
       <button type="submit" class="btn btn--gold formular__senden">Anfrage senden</button>
       <p class="formular__hinweis">* Pflichtfelder</p>
     </form>
   </div>
 </section>
+
+<script>
+  // Skript wird mitgebaut und vom eigenen Server ausgeliefert (kein CDN)
+  import '@mcaptcha/vanilla-glue';
+</script>
 
 <style>
   .kontakt {
@@ -299,6 +318,13 @@ import { site } from '../data/site';
     width: 1.1rem;
     height: 1.1rem;
     flex-shrink: 0;
+  }
+
+  .captcha :global(iframe) {
+    width: 100%;
+    max-width: 340px;
+    height: 80px;
+    border: 0;
   }
 
   .formular__senden {
