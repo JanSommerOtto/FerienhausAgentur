@@ -22,39 +22,18 @@ deploy:
   dependencies:
     - build
   before_script:
-    - apk add --no-cache lftp bash
+    - apk add --no-cache lftp
   script:
     - |
-      bash <<'BASH'
-      set -e
-
       lftp -c "
         set ftp:ssl-force true;
         set ftp:ssl-protect-data true;
         set ssl:verify-certificate no;
         set net:max-retries 3;
+        set xfer:use-temp-file true;
+        set xfer:temp-file-name .lftp-temp-*
         open -u $FTP_USER,$FTP_PASSWORD $FTP_HOST;
-      " >/dev/null
-
-      while IFS= read -r -d '' file; do
-        relative="${file#dist/}"
-        remote="/web/$relative"
-        remote_dir="${remote%/*}"
-        tmp="${remote}.tmp"
-
-        echo "Uploading $relative"
-
-        lftp -c "
-          set ftp:ssl-force true;
-          set ftp:ssl-protect-data true;
-          set ssl:verify-certificate no;
-          set net:max-retries 3;
-          open -u $FTP_USER,$FTP_PASSWORD $FTP_HOST;
-          mkdir -p \"$remote_dir\";
-          put \"$file\" -o \"$tmp\";
-          mv \"$tmp\" \"$remote\";
-        "
-      done < <(find dist -type f -print0)
-      BASH
+        mirror --reverse --delete --verbose --no-empty-dirs --exclude-glob stats/** dist/ /web/;
+      "
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
