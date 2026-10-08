@@ -45,7 +45,7 @@ Der Abschnitt „Stimmen“ bleibt ausgeblendet, bis echte Zitate eingetragen si
 
 ## Veröffentlichen
 
-Server-Anforderungen und automatisches Deployment über GitHub: siehe [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Server-Anforderungen und Veröffentlichung über GitLab CI/CD (`.gitlab-ci.yml`): siehe [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Manuell:
 

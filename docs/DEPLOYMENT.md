@@ -1,22 +1,24 @@
 # Deployment: schleiagentur.de
 
-Anleitung für den Administrator: Was der Webserver können muss und wie die Website automatisch aus GitHub veröffentlicht wird.
+Anleitung für den Administrator: Was der Webserver können muss und wie die Website über GitLab CI/CD veröffentlicht wird.
 
 ## Kurzfassung
 
-- Die Website ist eine **statische Seite** (Astro). Gebaut wird sie in **GitHub Actions**, auf den Server kommen nur fertige Dateien.
+- Die Website ist eine **statische Seite** (Astro). Gebaut wird sie in **GitLab CI/CD**, auf den Server kommen nur fertige Dateien.
 - Auf dem Server werden **kein Node.js, keine Datenbank und kein CMS** gebraucht.
 - Einzige dynamische Datei ist **`anfrage.php`** für das Kontaktformular. Dafür sind **PHP und ein funktionierender Mailversand** nötig.
-- Empfohlener Ablauf: Push auf `main` → GitHub Actions baut → Upload per **SSH/rsync** (alternativ FTPS) ins Webroot.
+- Ablauf: Push auf `main` → Pipeline startet → Job **build** per Knopfdruck starten → Job **deploy** lädt `dist/` per FTP nach `/web`.
 
 | Projektdaten | |
 |---|---|
-| Repository | https://github.com/JanSommerOtto/FerienhausAgentur |
+| Repository | https://gitlab.2sm.de/schleiblick/schleiagentur |
 | Produktions-Branch | `main` |
+| Pipeline | `.gitlab-ci.yml` (eingerichtet von Oliver Niehaus) |
 | Build-Befehl | `npm ci && npm run build` (Node.js 22 oder neuer) |
 | Build-Ausgabe | Ordner `dist/` – dessen **Inhalt** gehört ins Webroot |
+| Webroot auf dem Server | `/web` (FTP) |
 | Ziel-Domain | `https://www.schleiagentur.de` (kanonisch mit `www`) |
-| Bisheriger Hoster (lt. Datenschutzerklärung schleiblick.de) | 2spirits media, Süderbrarup – bitte bestätigen |
+| Hoster | 2spirits media / 2sm.de |
 
 ---
 
@@ -184,96 +186,67 @@ server {
 
 ---
 
-## 3. Veröffentlichung über GitHub
+## 3. Veröffentlichung über GitLab CI/CD
 
-### Empfohlen: GitHub Actions + rsync über SSH
+### So läuft es aktuell
 
-Bei jedem Push auf `main` baut GitHub die Seite und überträgt nur geänderte Dateien.
+Die Pipeline ist in [.gitlab-ci.yml](../.gitlab-ci.yml) definiert und läuft nur auf `main`:
 
-**Vorbereitung auf dem Server**
+1. **Push auf `main`** → GitLab legt eine Pipeline an.
+2. Job **`build`** (Stage *build*) startet **nicht automatisch**, sondern per Knopfdruck: *Build → Pipelines → ▶ build*. Er führt `npm ci && npm run build` im Image `node:22` aus und hält `dist/` eine Stunde als Artefakt vor.
+3. Job **`deploy`** (Stage *deploy*) läuft danach automatisch und lädt den Inhalt von `dist/` mit `ncftpput` nach `/web/`.
 
-1. Deploy-Benutzer mit Schreibrecht nur auf das Webroot anlegen (oder vorhandenen SFTP-Zugang nutzen).
-2. Eigenes SSH-Schlüsselpaar nur für das Deployment erzeugen:
-   ```bash
-   ssh-keygen -t ed25519 -C "github-deploy-schleiagentur" -f deploy_key -N ""
-   ```
-3. Inhalt von `deploy_key.pub` in `~/.ssh/authorized_keys` des Deploy-Benutzers eintragen.
-4. `rsync` muss auf dem Server verfügbar sein (bei Shared Hosting beim Hoster nachfragen; sonst FTPS-Variante unten).
+Damit geht nichts versehentlich live: Jede Veröffentlichung braucht den bewussten Klick auf *build*.
 
-**Secrets im GitHub-Repository** (Settings → Secrets and variables → Actions):
+**CI/CD-Variablen** (Settings → CI/CD → Variables, jeweils *Masked* und *Protected*):
 
-| Secret | Inhalt |
+| Variable | Inhalt |
 |---|---|
-| `DEPLOY_HOST` | Hostname des Servers, z. B. `ssh.hoster.de` |
-| `DEPLOY_PORT` | SSH-Port, meist `22` |
-| `DEPLOY_USER` | SSH-Benutzer |
-| `DEPLOY_PATH` | absoluter Pfad zum Webroot, **mit** Schrägstrich am Ende, z. B. `/var/www/schleiagentur/html/` |
-| `DEPLOY_KEY` | Inhalt der privaten Datei `deploy_key` |
+| `FTP_HOST` | FTP-Server des Webspaces |
+| `FTP_USER` | FTP-Benutzer |
+| `FTP_PASSWORD` | FTP-Passwort |
 
-**Workflow-Datei** `.github/workflows/deploy.yml`:
+### Empfohlene Verbesserungen am deploy-Job
 
-```yaml
-name: Deploy schleiagentur.de
+Der aktuelle Job funktioniert, hat aber drei Schwächen:
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+1. **Unverschlüsselt:** `ncftp` nutzt einfaches FTP – Zugangsdaten und Dateien gehen im Klartext übers Netz.
+2. **Alte Dateien bleiben liegen:** Der erste `ncftp`-Block soll laut Kommentar `/web` leeren, führt aber nur `ls` aus. Gelöschte oder umbenannte Dateien (z. B. alte `/_astro/…`-Bilder) sammeln sich an.
+3. **Versteckte Dateien fehlen:** `dist/*` überträgt keine Dateien mit führendem Punkt – eine spätere `public/.htaccess` käme nicht an.
 
-concurrency:
-  group: deploy-production
-  cancel-in-progress: false
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-      - run: npm run build
-
-      - name: SSH-Schlüssel einrichten
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p "${{ secrets.DEPLOY_PORT }}" "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
-
-      - name: Upload per rsync
-        run: |
-          rsync -avz --delete \
-            -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
-            dist/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}"
-```
-
-> **Achtung `--delete`:** Löscht im Zielordner alles, was nicht im Build enthalten ist. Das Webroot darf daher **nur** diese Website enthalten. Liegen dort andere Dateien (z. B. `.well-known/`, Statistik-Ordner), diese mit `--exclude` ausnehmen, z. B. `--exclude '.well-known'`.
-
-### Alternative: FTPS (wenn kein SSH verfügbar ist)
-
-Statt der beiden letzten Schritte:
+Alle drei löst ein Wechsel auf `lftp` mit `mirror` über FTPS:
 
 ```yaml
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_HOST }}
-          username: ${{ secrets.FTP_USER }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_PATH }}
+deploy:
+  stage: deploy
+  image: alpine:latest
+  dependencies:
+    - build
+  before_script:
+    - apk add --no-cache lftp
+  script:
+    - export LFTP_PASSWORD="$FTP_PASSWORD"
+    - |
+      lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "
+        set ftp:ssl-force true;
+        set ftp:ssl-protect-data true;
+        set ssl:verify-certificate yes;
+        mirror --reverse --delete --verbose --exclude-glob stats/ dist/ /web/;
+        quit"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success
+    - when: never
 ```
 
-Benötigt die Secrets `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `FTP_PATH`. Bitte **FTPS**, nicht unverschlüsseltes FTP.
+- `mirror --reverse` lädt hoch und überträgt auch Dateien mit Punkt am Anfang.
+- `--delete` entfernt Dateien in `/web`, die es im Build nicht mehr gibt. **`stats/` ist ausgenommen.** Liegen weitere fremde Ordner in `/web` (z. B. `.well-known/`), diese ebenfalls per `--exclude-glob` ausnehmen.
+- `anfrage-config.php` liegt **außerhalb** von `/web` und wird deshalb nie angefasst.
+- Unterstützt der Server kein FTPS, bitte SFTP nutzen (`lftp sftp://…`) statt auf unverschlüsseltes FTP zurückzufallen.
 
-### Nicht empfohlen
+### Lokale Vorschau
 
-`git pull` + Build direkt auf dem Server: Dafür bräuchte der Server Node.js und `node_modules`, und ein fehlgeschlagener Build kann die Live-Seite beschädigen.
+Ohne Server: `npm install` und `npm run dev` → http://localhost:4321/ (das Kontaktformular funktioniert lokal nicht, da PHP fehlt).
 
 ---
 
@@ -296,7 +269,9 @@ Falls Cloudflare vorgeschaltet wird: SSL-Modus **„Full (strict)“** verwenden
 - [ ] `http://` und `schleiagentur.de` ohne `www` leiten per 301 auf `https://www.schleiagentur.de/` um
 - [ ] `/ueber-uns/`, `/impressum/`, `/datenschutz/` laden; `/impressum` (ohne `/`) leitet um
 - [ ] Testanfrage über das Kontaktformular → Weiterleitung auf `/danke/` und **E-Mail kommt an** (auch Spam-Ordner prüfen)
+- [ ] Formular ohne gelöstes Captcha abschicken → Fehlerseite „Spamschutz nicht bestätigt“
 - [ ] Formular mit leerem Pflichtfeld abschicken → Fehlerseite „Angaben unvollständig“
+- [ ] Unbekannte Adresse (z. B. `/gibt-es-nicht`) → eigene 404-Seite
 - [ ] `/_astro/…`-Dateien liefern `Cache-Control: immutable`, HTML nicht (`curl -I`)
 - [ ] `https://www.schleiagentur.de/sitemap-index.xml` erreichbar
 - [ ] Verzeichnislisting ist aus (`/_astro/` zeigt keine Dateiliste)
@@ -304,8 +279,15 @@ Falls Cloudflare vorgeschaltet wird: SSL-Modus **„Full (strict)“** verwenden
 ## 6. Ansprechpartner / Offene Punkte
 
 - Fachlich: Jan Sommer, 04642 921422
+- Technisch: Oliver Niehaus (GitLab-Pipeline, Server)
 - Vom Administrator zu klären und zurückzumelden:
-  - Hoster bestätigen (2spirits media?) und ob SSH/rsync oder nur FTPS möglich ist
-  - Pfad zum Webroot
+  - Ist FTPS oder SFTP möglich? (siehe Empfehlung in Abschnitt 3)
+  - `anfrage-config.php` mit mCaptcha-Secret außerhalb von `/web` angelegt?
   - Funktioniert PHP-`mail()` und darf `website@schleiagentur.de` versenden?
-  - Wird Cloudflare genutzt?
+  - Wird Cloudflare genutzt? (sonst Abschnitt in der Datenschutzerklärung entfernen)
+
+### Vor dem ersten Klick auf „build“
+
+- [ ] Echte E-Mail-Adresse in `src/data/site.ts` eingetragen
+- [ ] Einverständnis der Mitarbeiterinnen (Namen, Teambild) liegt vor
+- [ ] `anfrage-config.php` liegt auf dem Server
