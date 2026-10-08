@@ -1,5 +1,5 @@
 // Zentrale Firmendaten – hier einmal pflegen, überall auf der Seite aktuell.
-// TODO: Platzhalter in <spitzen Klammern> durch echte Angaben ersetzen.
+// Alle Angaben sind live – Änderungen hier wirken auf der ganzen Seite.
 
 export const site = {
   name: 'SchleiAgentur',
@@ -9,7 +9,7 @@ export const site = {
 
   telefon: '04642 921422',
   telefonLink: 'tel:+494642921422',
-  email: '<info@schleiagentur.de>',
+  email: 'info@schleiagentur.de',
 
   strasse: 'Dorfstraße 17',
   plz: '24407',

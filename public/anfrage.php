@@ -4,8 +4,8 @@
  * Läuft auf jedem Standard-Webspace mit PHP und mail()-Funktion.
  */
 
-// TODO: Empfänger und Absender anpassen. Der Absender sollte eine Adresse
-// eurer eigenen Domain sein, sonst landen Mails oft im Spam.
+// Empfänger und Absender der Formular-Mails. Der Absender muss eine Adresse
+// der eigenen Domain sein (SPF/DKIM), sonst landen Mails oft im Spam.
 const EMPFAENGER = 'info@schleiagentur.de';
 const ABSENDER   = 'website@schleiagentur.de';
 const BETREFF    = 'Neue Eigentümer-Anfrage über schleiagentur.de';
