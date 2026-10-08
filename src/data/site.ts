@@ -27,11 +27,10 @@ export const site = {
   objekte: 65,
 
   // Spamschutz (mCaptcha, selbst gehostet bei 2sm.de)
-  // TODO: Sitekey im mCaptcha-Dashboard anlegen und hier eintragen.
   // Der Sitekey ist öffentlich. Das Account-Secret gehört NICHT hierher (siehe anfrage-config.php).
   mcaptcha: {
     instanz: 'https://captcha.2sm.de',
-    sitekey: '<SITEKEY>',
+    sitekey: '1NDKEOouU3AZ5aFBOyho1cChPCLsA9nx',
   },
 
   // Rechtliche Angaben (Impressum / Datenschutz)
