@@ -38,7 +38,7 @@ Anleitung für den Administrator: Was der Webserver können muss und wie die Web
 
 ### Mailversand / E-Mail-Zustellbarkeit
 
-`anfrage.php` sendet an `info@schleiagentur.de` mit Absender `website@schleiagentur.de`. Beide stehen als Konstanten oben in [public/anfrage.php](../public/anfrage.php).
+`anfrage.php` sendet an `info@schleiblick.de` mit Absender `noreply@schleiagentur.de` (eingerichtet von Oliver Niehaus). Beide stehen als Konstanten oben in [public/anfrage.php](../public/anfrage.php).
 
 - Postfach **`info@schleiagentur.de`** muss existieren (oder Weiterleitung, z. B. auf `info@schleiblick.de`).
 - Für die Domain **SPF**, besser auch **DKIM** und **DMARC** einrichten, sonst landen Anfragen im Spam.
@@ -49,16 +49,16 @@ Anleitung für den Administrator: Was der Webserver können muss und wie die Web
 'smtp_host'     => 'mail.example.de',          // SMTP-Server des Postfachs
 'smtp_port'     => 587,                        // 587 = STARTTLS, 465 = SSL
 'smtp_secure'   => 'tls',                      // 'tls' oder 'ssl'
-'smtp_user'     => 'website@schleiagentur.de', // Postfach, das verschickt
+'smtp_user'     => 'noreply@schleiagentur.de', // Postfach, das verschickt
 'smtp_passwort' => 'PASSWORT',
 // optional: 'smtp_absender' => '…', 'empfaenger' => '…'
 ```
 
-- Dafür ein Postfach **`website@schleiagentur.de`** anlegen (oder ein vorhandenes nutzen und als `smtp_user`/`smtp_absender` eintragen).
+- Dafür ein Postfach **`noreply@schleiagentur.de`** anlegen (oder ein vorhandenes nutzen und als `smtp_user`/`smtp_absender` eintragen).
 - PHP muss ausgehende Verbindungen auf Port 587 bzw. 465 aufbauen dürfen.
 - Fehler beim SMTP-Versand landen im PHP-Error-Log (`anfrage.php SMTP-Fehler: …`); der Besucher sieht eine Hinweisseite mit Telefonnummer.
 
-Ohne `smtp_host` fällt `anfrage.php` auf PHP-`mail()` zurück. Dann muss der Server Mails als `website@schleiagentur.de` versenden dürfen.
+Ohne `smtp_host` fällt `anfrage.php` auf PHP-`mail()` zurück. Dann muss der Server Mails als `noreply@schleiagentur.de` versenden dürfen.
 
 ### Spamschutz (mCaptcha)
 
@@ -66,7 +66,7 @@ Das Formular ist mit mCaptcha geschützt (eigene Instanz `https://captcha.2sm.de
 
 1. Im mCaptcha-Dashboard einen **Sitekey** für `www.schleiagentur.de` anlegen und das **Account-Secret** (Einstellungen) heraussuchen.
 2. Den Sitekey in [src/data/site.ts](../src/data/site.ts) bei `mcaptcha.sitekey` eintragen (er ist öffentlich und darf ins Repository).
-3. Auf dem Server **eine Ebene über dem Webroot** die Datei `anfrage-config.php` anlegen. Sie gehört **nicht** ins Repository und wird beim Deployment nicht überschrieben:
+3. Auf dem Server im Spezialverzeichnis **`/private`** (neben `/web`) die Datei `anfrage-config.php` anlegen. `anfrage.php` liest sie aus `dirname(__DIR__) . '/private/anfrage-config.php'`. Sie gehört **nicht** ins Repository und wird beim Deployment nicht überschrieben:
 
    ```php
    <?php
@@ -256,7 +256,7 @@ deploy:
 
 - `mirror --reverse` lädt hoch und überträgt auch Dateien mit Punkt am Anfang.
 - `--delete` entfernt Dateien in `/web`, die es im Build nicht mehr gibt. **`stats/` ist ausgenommen.** Liegen weitere fremde Ordner in `/web` (z. B. `.well-known/`), diese ebenfalls per `--exclude-glob` ausnehmen.
-- `anfrage-config.php` liegt **außerhalb** von `/web` und wird deshalb nie angefasst.
+- `anfrage-config.php` liegt in `/private` (außerhalb von `/web`) und wird deshalb nie angefasst.
 - Unterstützt der Server kein FTPS, bitte SFTP nutzen (`lftp sftp://…`) statt auf unverschlüsseltes FTP zurückzufallen.
 
 ### Lokale Vorschau
@@ -297,8 +297,8 @@ Falls Cloudflare vorgeschaltet wird: SSL-Modus **„Full (strict)“** verwenden
 - Technisch: Oliver Niehaus (GitLab-Pipeline, Server)
 - Vom Administrator zu klären und zurückzumelden:
   - Ist FTPS oder SFTP möglich? (siehe Empfehlung in Abschnitt 3)
-  - `anfrage-config.php` mit mCaptcha-Secret außerhalb von `/web` angelegt?
-  - SMTP-Zugang für `website@schleiagentur.de` in `anfrage-config.php` eingetragen?
+  - `/private/anfrage-config.php` mit mCaptcha-Secret angelegt?
+  - SMTP-Zugang für `noreply@schleiagentur.de` in `anfrage-config.php` eingetragen?
   - Wird Cloudflare genutzt? (sonst Abschnitt in der Datenschutzerklärung entfernen)
 
 ### Vor dem ersten Klick auf „build“

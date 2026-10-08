@@ -6,13 +6,14 @@
 
 // Empfänger und Absender der Formular-Mails. Der Absender muss eine Adresse
 // der eigenen Domain sein (SPF/DKIM), sonst landen Mails oft im Spam.
-const EMPFAENGER = 'info@schleiagentur.de';
-const ABSENDER   = 'website@schleiagentur.de';
+const EMPFAENGER = 'info@schleiblick.de';
+const ABSENDER   = 'noreply@schleiagentur.de';
 const BETREFF    = 'Neue Eigentümer-Anfrage über schleiagentur.de';
 
 /*
  * Spamschutz mCaptcha – Zugangsdaten stehen NICHT im Repository.
- * Der Administrator legt eine Datei "anfrage-config.php" EINE EBENE ÜBER dem Web-Verzeichnis an:
+ * Der Administrator legt die Datei "anfrage-config.php" im Ordner "private" neben dem Web-Verzeichnis an
+ * (Spezialverzeichnis des Webservers für sensible Daten, z. B. /private/anfrage-config.php):
  *
  *   <?php
  *   return [
@@ -24,12 +25,12 @@ const BETREFF    = 'Neue Eigentümer-Anfrage über schleiagentur.de';
  *       'smtp_host'     => 'mail.example.de',
  *       'smtp_port'     => 587,
  *       'smtp_secure'   => 'tls',
- *       'smtp_user'     => 'website@schleiagentur.de',
+ *       'smtp_user'     => 'noreply@schleiagentur.de',
  *       'smtp_passwort' => 'PASSWORT',
  *   ];
  */
 $konfig = [];
-$konfigDatei = dirname(__DIR__) . '/anfrage-config.php';
+$konfigDatei = dirname(__DIR__) . '/private/anfrage-config.php';
 if (is_file($konfigDatei)) {
     $konfig = (array) require $konfigDatei;
 }
@@ -77,7 +78,7 @@ function captchaGueltig(array $konfig, string $token): bool
  *   'smtp_host'     => 'mail.example.de',
  *   'smtp_port'     => 587,            // 587 = STARTTLS, 465 = SSL
  *   'smtp_secure'   => 'tls',          // 'tls' (STARTTLS) oder 'ssl'
- *   'smtp_user'     => 'website@schleiagentur.de',
+ *   'smtp_user'     => 'noreply@schleiagentur.de',
  *   'smtp_passwort' => '…',
  */
 function sendeSmtp(array $konfig, string $antwortAn, string $antwortName, string $text): bool
