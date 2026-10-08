@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Seite nicht gefunden | SchleiAgentur"
+  description="Diese Seite gibt es leider nicht."
+  noindex
+>
+  <section class="textseite">
+    <div class="container">
+      <span class="eyebrow">Fehler 404</span>
+      <h1>Diese Seite gibt es leider nicht.</h1>
+      <p class="lead">
+        Vielleicht hat sich die Adresse geändert oder es hat sich ein Tippfehler eingeschlichen.
+      </p>
+      <p>
+        <a href="/" class="btn btn--blau">Zur Startseite</a>
+      </p>
+      <p>
+        Oder rufen Sie uns einfach an: <a href={site.telefonLink}>{site.telefon}</a>
+      </p>
+    </div>
+  </section>
+</Base>

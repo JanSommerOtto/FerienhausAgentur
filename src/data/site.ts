@@ -26,6 +26,30 @@ export const site = {
 
   objekte: 65,
 
+  // Einzugsgebiet: Nordufer der Schlei (Angeln), Kappeln inkl. Ellenberg/Lüttfeld bis Lindaunis –
+  // bewusst ohne Schwansen. Wird auf der Startseite und für Google (areaServed) verwendet.
+  orte: [
+    'Kappeln',
+    'Ellenberg',
+    'Lüttfeld',
+    'Arnis',
+    'Grödersby',
+    'Rabenkirchen-Faulück',
+    'Karschau',
+    'Rabel',
+    'Stoltebüll',
+    'Oersberg',
+    'Scheggerott',
+    'Wagersrott',
+    'Brarupholz',
+    'Süderbrarup',
+    'Ekenis',
+    'Boren',
+    'Kiesby',
+    'Lindau',
+    'Lindaunis',
+  ],
+
   // Spamschutz (mCaptcha, selbst gehostet bei 2sm.de)
   // Der Sitekey ist öffentlich. Das Account-Secret gehört NICHT hierher (siehe anfrage-config.php).
   mcaptcha: {

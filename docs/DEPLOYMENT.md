@@ -109,6 +109,7 @@ RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^ https://www.schleiagentur.de%{REQUEST_URI} [L,R=301]
 
 DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
 Options -Indexes
 
 # Kompression
@@ -148,6 +149,11 @@ server {
 
   location / {
     try_files $uri $uri/ =404;
+  }
+
+  error_page 404 /404.html;
+  location = /404.html {
+    internal;
   }
 
   location /_astro/ {
