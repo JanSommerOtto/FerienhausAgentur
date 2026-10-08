@@ -43,7 +43,7 @@ const geschichte = [
   {
     zeit: 'Heute',
     titel: 'Die SchleiAgentur',
-    text: 'Unsere Erfahrung geben wir jetzt an Eigentümer weiter: Wir betreuen auch Ihr Ferienhaus – mit denselben Abläufen und demselben Team.',
+    text: 'Unsere Erfahrung geben wir jetzt an Eigentümer weiter: Wir betreuen auch Ihr Ferienobjekt – mit denselben Abläufen und demselben Team.',
   },
 ];
 
@@ -61,12 +61,12 @@ const arbeitsweise = [
     text: 'Wir sind vor der Anreise mit den Gästen in Kontakt. Self-Check-in, Check-in-Videos und eine gute Gästemappe sorgen für einen entspannten Start. Und wenn doch etwas ist, sind wir schnell vor Ort.',
   },
   {
-    titel: 'Ein persönliches Auge auf jedes Haus',
+    titel: 'Ein persönliches Auge auf jedes Objekt',
     text: 'Reklamationen schauen wir uns selbst an und schätzen sie ein. Unser Netzwerk aus Handwerkern aus der Region sorgt für schnelle Abhilfe.',
   },
   {
     titel: 'Nachhaltig aus Überzeugung',
-    text: 'In unseren eigenen Häusern setzen wir auf Solarthermie, Pelletheizung und eine PV-Anlage mit Batteriespeicher. Für das Housekeeping fahren wir E-Autos, geladen an eigenen Wallboxen.',
+    text: 'In unseren eigenen Objekten setzen wir auf Solarthermie, Pelletheizung und eine PV-Anlage mit Batteriespeicher. Für das Housekeeping fahren wir E-Autos, geladen an eigenen Wallboxen.',
   },
 ];
 
@@ -80,8 +80,8 @@ const vorteile = [
     text: 'durch eigene Haustechniker und unser Handwerkernetzwerk.',
   },
   {
-    titel: 'Zwei feste Ansprechpartner',
-    text: 'aus der Region – kein Callcenter.',
+    titel: 'Feste Ansprechpartnerinnen',
+    text: 'in unserem Büro vor Ort – kein Callcenter.',
   },
   {
     titel: 'Vermarktung und Buchung',
@@ -91,16 +91,16 @@ const vorteile = [
 ---
 
 <Base
-  title="Über uns – SchleiAgentur | Ferienhausbetreuung an der Schlei"
-  description={`Jan & ${site.partnerin} führen die SchleiAgentur als Familienbetrieb aus Angeln. Seit vielen Jahren vermieten und pflegen wir eigene Ferienobjekte an der Schlei – und betreuen Ihr Haus wie unser eigenes.`}
+  title="Über uns – SchleiAgentur | Betreuung von Ferienobjekten an der Schlei"
+  description={`Jan & ${site.partnerin} führen die SchleiAgentur als Familienbetrieb aus Angeln. Seit vielen Jahren vermieten und pflegen wir eigene Ferienobjekte an der Schlei – und betreuen Ihr Objekt wie unser eigenes.`}
 >
   <!-- 1. Hero -->
   <section class="ue-hero">
     <div class="container">
       <span class="eyebrow">Über uns</span>
-      <h1>Ihr Ferienhaus in den besten Händen</h1>
+      <h1>Ihr Ferienobjekt in den besten Händen</h1>
       <p class="ue-hero__text">
-        Wir betreuen Ihr Haus wie unser eigenes. Denn genau das tun wir seit vielen Jahren mit
+        Wir betreuen Ihr Objekt wie unser eigenes. Denn genau das tun wir seit vielen Jahren mit
         unseren eigenen Ferienobjekten an der Schlei.
       </p>
     </div>
@@ -127,8 +127,8 @@ const vorteile = [
           an der Schlei kennen wir seit vielen Jahren von innen: als Vermieter und als Gastgeber.
         </p>
         <p>
-          Jan kümmert sich um die Verwaltung und ist Ihr Ansprechpartner für alle Fragen rund um
-          Ihr Haus. Nadine sorgt mit dafür, dass der Aufenthalt der Gäste reibungslos läuft. Und
+          Jan kümmert sich um die Verwaltung und ist Ihr Ansprechpartner für das erste
+          Gespräch. Im Alltag ist unser Team im Büro fest für Sie da. Nadine sorgt mit dafür, dass der Aufenthalt der Gäste reibungslos läuft. Und
           wenn Ihre Gäste uns kaum bemerken, ist das ein gutes Zeichen: Dann haben wir ein
           mögliches Problem meist schon im Hintergrund gelöst, bevor es eins wurde.
         </p>
@@ -169,7 +169,7 @@ const vorteile = [
         <span class="eyebrow">So arbeiten wir</span>
         <h2>Kein Werbespruch, sondern Alltag</h2>
         <p class="lead">
-          Unsere Abläufe haben sich in unseren eigenen Häusern bewährt. Genau so betreuen wir auch
+          Unsere Abläufe haben sich in unseren eigenen Objekten bewährt. Genau so betreuen wir auch
           Ihres.
         </p>
       </div>
@@ -194,7 +194,7 @@ const vorteile = [
         <span class="eyebrow">Unser Team</span>
         <h2>Ein festes Team – seit Jahren dieselben Gesichter</h2>
         <p class="lead">
-          Bei uns wechselt das Team nicht mit jeder Saison. Wer Ihr Haus betreut, kennt es – und
+          Bei uns wechselt das Team nicht mit jeder Saison. Wer Ihr Objekt betreut, kennt es – und
           bleibt.
         </p>
       </div>
@@ -319,8 +319,8 @@ const vorteile = [
       <!-- TODO: Zitat gemeinsam prüfen und anpassen -->
       <figure class="zitat">
         <blockquote>
-          „Wir wissen, wie viel Arbeit und Herz in einem Ferienhaus steckt. Deshalb gehen wir mit
-          Ihrem Haus so um wie mit unserem eigenen – gründlich, ehrlich und mit kurzen Wegen.“
+          „Wir wissen, wie viel Arbeit und Herz in einem Ferienobjekt steckt. Deshalb gehen wir mit
+          Ihrem Objekt so um wie mit unserem eigenen – gründlich, ehrlich und mit kurzen Wegen.“
         </blockquote>
         <figcaption>Jan & {site.partnerin}</figcaption>
       </figure>
@@ -332,7 +332,7 @@ const vorteile = [
     <div class="container">
       <h2>Lernen wir uns kennen.</h2>
       <p>
-        Erzählen Sie uns von Ihrem Haus. Wir nehmen uns Zeit für ein persönliches Gespräch –
+        Erzählen Sie uns von Ihrem Objekt. Wir nehmen uns Zeit für ein persönliches Gespräch –
         kostenlos und unverbindlich.
       </p>
       <div class="ue-cta__aktionen">
