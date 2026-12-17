@@ -37,11 +37,12 @@ Der Abschnitt „Stimmen“ bleibt ausgeblendet, bis echte Zitate eingetragen si
 2. Vertrauensleiste (65+ Häuser, Büro, Reinigung, Hausmeister vor Ort)
 3. „Kennen Sie das?“ – Sorgen der Eigentümer und unsere Antworten
 4. Leistungen „Alles aus einer Hand“
-5. Ablauf in vier Schritten
-6. Region / Team vor Ort
-7. Stimmen von Eigentümern
-8. Häufige Fragen
-9. Kontaktformular
+5. Moderne Technik (KI-Assistent, Objekt-Wiki, Heizung, Preise)
+6. Ablauf in vier Schritten
+7. Region / Team vor Ort
+8. Stimmen von Eigentümern
+9. Häufige Fragen
+10. Kontaktformular
 
 ## Veröffentlichen
 
